@@ -68,6 +68,16 @@
   });
   $('#trackform').addEventListener('submit', e => { e.preventDefault(); const v = $('#jobno').value.trim().toUpperCase(); tracked = /^\d+$/.test(v) ? 'BAC-' + v : v; drawTrack(); });
   window.addEventListener('storage', e => { if (e.key === BAC.KEY) { drawForm(); drawTrack(); } });
+  // Phone and tablet menu.
+  const menuBtn = $('.menubtn'), head = $('.head');
+  const setMenu = open => { head.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
+  menuBtn.addEventListener('click', () => setMenu(!head.classList.contains('open')));
+  document.addEventListener('click', e => { if (!e.target.closest('.menubtn') && (!e.target.closest('#menu') || e.target.closest('#menu a'))) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && head.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+  // The bottom bar steps aside while someone is filling in the booking form.
+  new IntersectionObserver(([e]) => document.body.classList.toggle('inform', e.isIntersecting), { rootMargin: '-35% 0px -35% 0px' }).observe($('#book'));
+
   // Mark the section being read in the header menu.
   const links = [...document.querySelectorAll('.head nav a')];
   const seen = new IntersectionObserver(es => es.forEach(e => {

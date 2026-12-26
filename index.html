@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Best Auto Craft | HiAce and EV van repair in Pokhara</title>
 <meta name="description" content="Toyota HiAce and EV van repair in Pokhara-9, Kaski. Open day and night. Call 985-6063877 or book a visit.">
 <meta name="theme-color" content="#17439b">
@@ -27,11 +27,12 @@
 </div>
 <header class="head">
   <a class="brand" href="#top"><img src="assets/photos/logo.webp" alt="" width="56" height="56">Best Auto Craft</a>
-  <nav aria-label="Main">
+  <nav aria-label="Main" id="menu">
     <a href="#services" data-t="navServices"></a><a href="#workshop" data-t="navWorkshop"></a><a href="#track" data-t="navTrack"></a><a href="#contact" data-t="navContact"></a>
   </nav>
   <a class="headcall" href="tel:+9779856063877"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.500h4l1.700 4.600-2.300 1.700a12 12 0 0 0 5.800 5.800l1.700-2.300 4.600 1.700v4a1.500 1.500 0 0 1-1.500 1.500C10.700 20.500 3.500 13.300 3.500 5A1.500 1.500 0 0 1 5 3.500z"/></svg>985-6063877</a>
   <a class="btn headbook" href="#book" data-t="book"></a>
+  <button class="menubtn" aria-expanded="false" aria-controls="menu"><i></i><span data-t="menu"></span></button>
 </header>
 
 <main id="top">
@@ -59,8 +60,10 @@
     <div class="wrap">
       <figure class="yard"><img src="assets/photos/yard.webp" alt="A row of HiAce vans parked under the workshop roof" loading="lazy" width="960" height="432"></figure>
       <div class="shoptext"><h2 data-t="workshopH"></h2><p data-t="workshopP"></p></div>
+      <div class="swipe">
       <figure class="team"><a class="shot" href="https://www.facebook.com/reel/1039552391779000/" target="_blank" rel="noopener"><img src="assets/photos/team.webp" alt="Seven of the workshop team standing in the yard" loading="lazy" width="576" height="1024"><span data-t="watch"></span></a><figcaption data-t="teamP"></figcaption></figure>
       <figure class="night"><a class="shot" href="https://www.facebook.com/reel/29420882607572461/" target="_blank" rel="noopener"><img src="assets/photos/yard-night.webp" alt="Two vans in the yard at night" loading="lazy" width="1080" height="1920"><span data-t="watch"></span></a><figcaption data-t="nightP"></figcaption></figure>
+      </div>
       <a class="textlink allreels" href="https://www.facebook.com/profile.php?id=61558670071279&amp;sk=reels_tab" target="_blank" rel="noopener" data-t="seeAll"></a>
     </div>
   </section>
@@ -68,7 +71,7 @@
   <section class="booking" id="book"><div class="wrap book">
     <div class="bookside"><h2 data-t="bookH"></h2><p data-t="bookP"></p><ol class="how"><li><h3 data-t="how1"></h3><p data-t="how1p"></p></li><li><h3 data-t="how2"></h3><p data-t="how2p"></p></li><li><h3 data-t="how3"></h3><p data-t="how3p"></p></li></ol></div>
     <form id="form" novalidate>
-      <fieldset><legend data-t="vehicle"></legend><div class="opts"><label><input type="radio" name="type" value="hiace" checked><span data-t="hiace"></span></label><label><input type="radio" name="type" value="ev"><span data-t="ev"></span></label></div></fieldset>
+      <fieldset><legend data-t="vehicle"></legend><div class="opts vans"><label><input type="radio" name="type" value="hiace" checked><span data-t="hiace"></span></label><label><input type="radio" name="type" value="ev"><span data-t="ev"></span></label></div></fieldset>
       <fieldset><legend data-t="work"></legend><p class="hint" data-t="workHint"></p><div class="opts grid" id="parts"></div></fieldset>
       <div class="pair">
         <div><label for="day" data-t="day"></label><select id="day"></select></div>
@@ -122,7 +125,7 @@
   </div>
   <div class="legal"><p>© <span id="year"></span> Best Auto Craft</p><p data-t="demo"></p><a href="board.html" data-t="staff"></a></div>
 </footer>
-<div class="mobilebar"><a href="tel:+9779856063877" data-t="callNow"></a><a href="#book" data-t="book"></a></div>
+<div class="mobilebar"><a href="tel:+9779856063877"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.500h4l1.700 4.600-2.300 1.700a12 12 0 0 0 5.800 5.800l1.700-2.300 4.600 1.700v4a1.500 1.500 0 0 1-1.500 1.500C10.700 20.500 3.500 13.300 3.500 5A1.500 1.500 0 0 1 5 3.500z"/></svg><span data-t="callShort"></span></a><a href="#book"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V8M16 3.500V8"/></svg><span data-t="book"></span></a></div>
 <script src="assets/store.js"></script>
 <script src="assets/site.js"></script>
 </body>
