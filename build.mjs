@@ -36,7 +36,7 @@ const SCHEMA = '<script type="application/ld+json">{"@context":"https://schema.o
 const ver = f => createHash('md5').update(readFileSync(new URL(f, import.meta.url))).digest('hex').slice(0, 8);
 const photo = (r, k, lazy = true) => { const [alt, , y] = PHOTO[k]; return `<img src="${r}assets/photos/${k}.webp" alt="${esc(alt)}" width="720" height="1280" style="--y:${y}%"${lazy ? ' loading="lazy"' : ''}>`; };
 const video = (r, k, auto) => {
-  const v = `<video src="${r}assets/clips/${k}.mp4" poster="${r}assets/clips/${k}.webp" width="540" height="960" controls muted loop playsinline preload="none"${auto ? ' data-auto' : ''} aria-label="${esc(CLIP[k][0])}"></video>`;
+  const v = `<video src="${r}assets/clips/${k}.mp4" poster="${r}assets/clips/${k}.webp" width="540" height="${CLIP[k][2] ? 676 : 960}"${CLIP[k][2] ? ' class="short"' : ''} controls muted loop playsinline preload="none"${auto ? ' data-auto' : ''} aria-label="${esc(CLIP[k][0])}"></video>`;
   // Without JavaScript the browser's own controls stay; with it, clips show a play button until tapped.
   return auto ? v : `<div class="clip">${v}${el('button', 'playClip', 'class="play" type="button" hidden')}</div>`;
 };
@@ -280,7 +280,7 @@ page({
   <img src="assets/photos/yard.webp" alt="A row of Toyota HiAce vans parked under the workshop roof" width="960" height="432"></div></header>
 <section class="recent"><div class="wrap">
   <div>${el('h2', 'videosH')}${el('a', 'seeAll', `class="textlink" href="${FB}&amp;sk=reels_tab" target="_blank" rel="noopener"`)}</div>
-  <div class="reel">${['yard', 'underneath', 'spraying-side'].map(c => `<figure>${video(r, c)}<figcaption>${el('span', 'c.' + c)}</figcaption></figure>`).join('')}</div>
+  <div class="reel">${['yard', 'underneath', 'wash-bay'].map(c => `<figure>${video(r, c)}<figcaption>${el('span', 'c.' + c)}</figcaption></figure>`).join('')}</div>
 </div></section>
 ${crew(r)}
 <section class="hero night"><img src="assets/photos/yard-night.webp" alt="Two vans in the yard at night" loading="lazy" width="1080" height="1920"><div class="wrap"><div class="herotext">${el('h2', 'nightH')}${el('p', 'nightP')}<div class="actions">${el('a', 'callNow', `class="btn" href="${TEL}"`)}</div></div></div></section>`

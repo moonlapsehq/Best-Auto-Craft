@@ -25,7 +25,7 @@
     wash: ['A white van being washed by hand in the yard, suds on the ground', ['Washing a van by hand', 'यार्डमा हातैले धुँदै'], 28]
   };
 
-  // Clips: [alt text, caption, vertical focus for wide crops]
+  // Clips: [alt text, caption, 'short' if the clip is 4:5 instead of 9:16]
   const CLIP = {
     clutch: ['Clutch housing and input shaft being worked on', ['Working on the clutch housing', 'हाउजिङ र इनपुट साफ्टमा काम हुँदै']],
     gearbox: ['A gearbox being opened and its gears lifted out', ['Opening a gearbox to check the gears', 'गियरबक्स खोलेर गियर निकाल्दै']],
@@ -34,11 +34,12 @@
     wiring: ['A mechanic working under a removed dashboard', ['Finding a wiring fault behind the dashboard', 'ड्यासबोर्डपछाडिको वायर खोज्दै']],
     ev: ['An electric car with its front panels off and the drive unit showing', ['An electric car opened for repair', 'अगाडिको भाग खोलिएको विद्युतीय गाडी']],
     sanding: ['Sanding filler on the front wing of a van', ['Smoothing a repaired panel', 'मर्मत गरिएको विङ घोट्दै']],
-    'spraying-side': ['A painter spraying the side of a covered van', ['Painting the side of a van', 'गाडीको छेउमा रङ छर्कँदै']],
+    'crash-van': ['A man standing beside a white van with its front corner badly crushed', ['A badly damaged van in our workshop', 'हाम्रो वर्कशपमा धेरै बिग्रिएको गाडी'], 'short'],
+    'van-respray': ['A painter spraying a covered van silver, then the finished van', ['Painting a van silver', 'गाडीमा सिल्भर रङ लगाउँदै'], 'short'],
     engine: ['Mechanics taking a 2KD diesel engine apart and putting it back together', ['Rebuilding a 2KD diesel engine', '2KD डिजेल इन्जिन ओभरहल गर्दै']],
     windscreen: ['Two men lifting a windscreen from a Toyota HiAce', ['Removing a Toyota HiAce windscreen', 'टोयोटा हाइएसको अगाडिको सिसा निकाल्दै']],
     washing: ['Vans being washed at night under the workshop lights', ['Washing vans at night', 'वर्कशपको बत्तीमा राति धुँदै']],
-    'wash-bay': ['Two vans in the wash bay at night, spray in the air and a man scrubbing', ['Washing vans in our wash bay', 'वासिङ बेमा गाडी धुँदै']],
+    'wash-bay': ['Two vans in the wash bay at night, spray in the air and a worker beside them', ['Washing vans in our wash bay', 'वासिङ बेमा गाडी धुँदै']],
     underneath: ['Two mechanics working under a van on the ramp', ['Two mechanics working under a van', 'एउटै गाडीमुनि दुई मेकानिक']],
     yard: ['Vans parked in the yard and under the workshop roof', ['A look around our workshop', 'यार्डको एक झलक']],
   };
@@ -110,13 +111,13 @@
       lead: ['We repair everything from one dented door to a full body rebuild. We straighten the metal, cut out rust and shape the panel by hand.', 'कुच्चिएको ढोकादेखि पूरै बडी मर्मतसम्म। पाता सोझ्याउँछौँ, खिया काट्छौँ र हातैले आकार मिलाउँछौँ।'],
       signs: [['The body has dents or scrapes', 'कुच्चिएको वा कोरिएको'], ['There is rust near the wheels, doors or floor', 'पाङ्ग्रा, ढोका वा भुइँ वरिपरि खिया'], ['A door does not close properly', 'ढोका राम्ररी नलाग्ने'], ['Water gets inside the vehicle', 'भित्र पानी पस्ने']],
       work: [['Remove dents and straighten panels', 'डेन्टिङ र पाता सोझ्याउने'], ['Cut out rust and weld new metal', 'खिया काट्ने र वेल्डिङ'], ['Fill and smooth the surface', 'पुटिन र घोट्ने काम'], ['Repair bumpers, doors and the roof rack', 'बम्पर, ढोका र छतको क्यारियर']],
-      clip: 'sanding', shots: ['door-panel', 'polishing'], also: ['paint', 'glass'] },
+      clip: 'sanding', shots: ['clip:crash-van', 'door-panel', 'polishing'], also: ['paint', 'glass'] },
     { id: 'paint', group: 'outside', on: ['hiace', 'car', 'ev'], name: ['Painting', 'रङ'], time: ['2 to 7 days', '२ देखि ७ दिन'],
       lead: ['We paint one panel or the whole vehicle, in the same colour or a new one. All the work is done in our own workshop.', 'एउटा प्यानल वा पूरै गाडी, पुरानै रङ वा नयाँ रङमा। छोप्ने, प्राइमर लगाउने र रङ छर्कने काम हाम्रै वर्कशपमा हुन्छ।'],
       signsH: ['When to repaint', 'रङ कहिले लगाउने'],
       signs: [['The paint is faded or peeling', 'रङ उडेको वा उप्किएको'], ['Scratches go down to the metal', 'पातासम्म पुगेको कोराइ'], ['Some panels are a different colour', 'प्यानलको रङ नमिलेको'], ['You want your company colours on the vehicle', 'आफ्नो कम्पनीको रङ चाहिएको']],
       work: [['Clean and cover the vehicle before painting', 'छोप्ने र सतह तयार पार्ने'], ['Apply primer, the first coat', 'प्राइमर'], ['Match the colour and spray the paint', 'रङ मिलाउने र छर्कने'], ['Apply a clear top coat and polish', 'क्लियर कोट र पोलिस']],
-      clip: 'spraying-side', shots: ['paint-masked', 'paint-primer', 'paint-done'], also: ['body', 'wash'] },
+      clip: 'van-respray', shots: ['paint-masked', 'paint-primer', 'paint-done'], also: ['body', 'wash'] },
     { id: 'glass', group: 'outside', on: ['hiace', 'car', 'ev'], name: ['Windscreen and glass', 'सिसा'], time: ['Half a day', 'आधा दिन'],
       lead: ['A small crack can grow quickly on rough roads. We remove the old glass, clean the frame, then fit and seal the new glass.', 'चर्किएको सिसा खराब बाटोमा झन् चर्कन्छ। पुरानो सिसा निकालेर फ्रेम सफा गर्छौँ र नयाँ टाँस्छौँ।'],
       signs: [['A crack in the glass is getting bigger', 'बढ्दै गएको चर्को'], ['Water leaks in around the glass', 'किनाराबाट पानी चुहिने'], ['You hear wind noise when you drive fast', 'गतिमा हावाको आवाज आउने'], ['A side or back window is broken', 'छेउ वा पछाडिको सिसा फुटेको']],
