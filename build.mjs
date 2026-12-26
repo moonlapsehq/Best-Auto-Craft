@@ -41,9 +41,8 @@ const video = (r, k, auto) => {
   return auto ? v : `<div class="clip">${v}${el('button', 'playClip', 'class="play" type="button" hidden')}</div>`;
 };
 const shot = (r, k) => k.startsWith('clip:') ? `<figure>${video(r, k.slice(5))}${el('figcaption', 'c.' + k.slice(5))}</figure>` : `<figure>${photo(r, k)}${el('figcaption', 'p.' + k)}</figure>`;
-// Where to look when a cover is cropped to a wide tile.
-const AIM = { body: 12, paint: 62, glass: 40 };
-const cover = (r, s) => `<img src="${r}assets/photos/cover-${s.id}.webp" alt=""${AIM[s.id] ? ` style="--y:${AIM[s.id]}%"` : ''} width="720" height="540" loading="lazy">`;
+// Covers are 4:3 and always shown whole.
+const cover = (r, s) => `<img src="${r}assets/photos/cover-${s.id}.webp" alt="" width="720" height="540" loading="lazy">`;
 const card = (r, s) => `<a class="card" href="${r}services/${s.id}.html">${cover(r, s)}<span>${el('b', s.id + '.name')}${el('small', s.id + '.time')}</span></a>`;
 const bookHref = (r, s) => `${r}book.html?` + (s.parts ? 'van=ev' : 'work=' + s.id);
 
@@ -281,7 +280,7 @@ page({
   <img src="assets/photos/yard.webp" alt="A row of Toyota HiAce vans parked under the workshop roof" width="960" height="432"></div></header>
 <section class="recent"><div class="wrap">
   <div>${el('h2', 'videosH')}${el('a', 'seeAll', `class="textlink" href="${FB}&amp;sk=reels_tab" target="_blank" rel="noopener"`)}</div>
-  <div class="reel">${['yard', 'underneath', 'spraying'].map(c => `<figure>${video(r, c)}<figcaption>${el('span', 'c.' + c)}</figcaption></figure>`).join('')}</div>
+  <div class="reel">${['yard', 'underneath', 'spraying-side'].map(c => `<figure>${video(r, c)}<figcaption>${el('span', 'c.' + c)}</figcaption></figure>`).join('')}</div>
 </div></section>
 ${crew(r)}
 <section class="hero night"><img src="assets/photos/yard-night.webp" alt="Two vans in the yard at night" loading="lazy" width="1080" height="1920"><div class="wrap"><div class="herotext">${el('h2', 'nightH')}${el('p', 'nightP')}<div class="actions">${el('a', 'callNow', `class="btn" href="${TEL}"`)}</div></div></div></section>`

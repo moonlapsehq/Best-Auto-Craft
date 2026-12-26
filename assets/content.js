@@ -11,6 +11,7 @@
     tread: ['A pickup front tyre with deep tread, a man working behind it', ['Checking the parts around the tyre', 'टायरसँगै जोडिएका पार्ट जाँच्दै'], 40],
     ramp: ['A Toyota HiAce up on the blue steel ramp', ['A van on our steel ramp', 'फलामे र्‍याम्पमाथि टोयोटा हाइएस'], 35],
     'on-ramp': ['A silver Toyota HiAce on the blue steel ramp at night', ['A van on our ramp at night', 'राति र्‍याम्पमा काम हुँदै'], 35],
+    'engine-parts': ['Mechanics working on an engine block with the pistons and camshafts laid out', ['Engine parts laid out during a rebuild', 'ओभरहलका लागि खोलिएका इन्जिनका पार्ट'], 50],
     'engine-bay': ['Toyota HiAce with its bonnet open while a mechanic works from the door', ['Checking an engine with the bonnet open', 'बोनेट खोलेर इन्जिन जाँच्दै'], 45],
     'bay-stripped': ['The front of a van with the grille removed and the bay open', ['The front grille removed for repair', 'अगाडिको भाग पुग्न ग्रिल खोलिएको'], 45],
     'heater-box': ['The heater and air conditioning box lifted out of a dashboard', ['The heater and AC unit removed from the dashboard', 'ड्यासबोर्डबाट निकालिएको हिटर र एसी बक्स'], 60],
@@ -33,12 +34,13 @@
     wiring: ['A mechanic working under a removed dashboard', ['Finding a wiring fault behind the dashboard', 'ड्यासबोर्डपछाडिको वायर खोज्दै']],
     ev: ['An electric car with its front panels off and the drive unit showing', ['An electric car opened for repair', 'अगाडिको भाग खोलिएको विद्युतीय गाडी']],
     sanding: ['Sanding filler on the front wing of a van', ['Smoothing a repaired panel', 'मर्मत गरिएको विङ घोट्दै']],
-    spraying: ['Two painters spraying vans under the workshop roof', ['Spray painting in our workshop', 'वर्कशपमा रङ छर्कँदै']],
+    'spraying-side': ['A painter spraying the side of a covered van', ['Painting the side of a van', 'गाडीको छेउमा रङ छर्कँदै']],
+    engine: ['Mechanics taking a 2KD diesel engine apart and putting it back together', ['Rebuilding a 2KD diesel engine', '2KD डिजेल इन्जिन ओभरहल गर्दै']],
     windscreen: ['Two men lifting a windscreen from a Toyota HiAce', ['Removing a Toyota HiAce windscreen', 'टोयोटा हाइएसको अगाडिको सिसा निकाल्दै']],
     washing: ['Vans being washed at night under the workshop lights', ['Washing vans at night', 'वर्कशपको बत्तीमा राति धुँदै']],
+    'wash-bay': ['Two vans in the wash bay at night, spray in the air and a man scrubbing', ['Washing vans in our wash bay', 'वासिङ बेमा गाडी धुँदै']],
     underneath: ['Two mechanics working under a van on the ramp', ['Two mechanics working under a van', 'एउटै गाडीमुनि दुई मेकानिक']],
     yard: ['Vans parked in the yard and under the workshop roof', ['A look around our workshop', 'यार्डको एक झलक']],
-    crew: ['Members of the crew standing together in the yard', ['Some of our team in Pokhara-9', 'पोखरा-९ को हाम्रो टोलीका केही साथी']]
   };
 
   const GROUPS = {
@@ -79,7 +81,7 @@
       lead: ['We fix engines that are hard to start, smoke, overheat or lose power uphill. We find the cause first, before we open the engine.', 'स्टार्ट हुन गाह्रो, धुवाँ, तात्ने वा उकालोमा नतान्ने। केही खोल्नुअघि कारण पत्ता लगाउँछौँ।'],
       signs: [['The engine is hard to start on cold mornings', 'चिसो बिहान स्टार्ट हुन गाह्रो'], ['Black, white or blue smoke comes out', 'कालो, सेतो वा निलो धुवाँ'], ['The temperature gauge goes too high', 'तापक्रमको सुई माथि जाने'], ['The vehicle has less power when it is full', 'लोडमा शक्ति कम हुने']],
       work: [['Repair the diesel system and injectors', 'डिजेल प्रणाली र इन्जेक्टर'], ['Repair the radiator, water pump and hoses', 'रेडिएटर, वाटर पम्प र पाइप'], ['Check belts and engine timing', 'बेल्ट र टाइमिङ'], ['Replace the head gasket or rebuild the engine', 'हेड ग्यास्केट र पूरै ओभरहल']],
-      img: 'engine-bay', shots: ['bay-stripped', 'on-ramp'], also: ['service', 'clutch'],
+      clip: 'engine', img: 'engine-parts', shots: ['engine-parts', 'bay-stripped'], also: ['service', 'clutch'],
       warn: ['Is the engine too hot? Stop the vehicle, let it cool down and call us. Do not open the radiator cap while it is hot.', 'तापक्रम रातोमा पुग्यो? रोक्नुहोस्, चिसो हुन दिनुहोस् र फोन गर्नुहोस्। तातो हुँदा रेडिएटरको बिर्को नखोल्नुहोस्।'] },
     { id: 'service', group: 'drive', on: ['hiace', 'car', 'ev'], name: ['Servicing and check-up', 'सर्भिसिङ र जाँच'], time: ['2 to 4 hours', '२ देखि ४ घण्टा'],
       lead: ['We change the oil and filters and check the whole vehicle. Do this before a long trip, or after you buy a used vehicle.', 'तेल, फिल्टर र गाडीमुनिको राम्रो जाँच। लामो यात्राअघि वा पुरानो गाडी किनेपछि गराउनुहोस्।'],
@@ -114,7 +116,7 @@
       signsH: ['When to repaint', 'रङ कहिले लगाउने'],
       signs: [['The paint is faded or peeling', 'रङ उडेको वा उप्किएको'], ['Scratches go down to the metal', 'पातासम्म पुगेको कोराइ'], ['Some panels are a different colour', 'प्यानलको रङ नमिलेको'], ['You want your company colours on the vehicle', 'आफ्नो कम्पनीको रङ चाहिएको']],
       work: [['Clean and cover the vehicle before painting', 'छोप्ने र सतह तयार पार्ने'], ['Apply primer, the first coat', 'प्राइमर'], ['Match the colour and spray the paint', 'रङ मिलाउने र छर्कने'], ['Apply a clear top coat and polish', 'क्लियर कोट र पोलिस']],
-      clip: 'spraying', shots: ['paint-masked', 'paint-primer', 'paint-done'], also: ['body', 'wash'] },
+      clip: 'spraying-side', shots: ['paint-masked', 'paint-primer', 'paint-done'], also: ['body', 'wash'] },
     { id: 'glass', group: 'outside', on: ['hiace', 'car', 'ev'], name: ['Windscreen and glass', 'सिसा'], time: ['Half a day', 'आधा दिन'],
       lead: ['A small crack can grow quickly on rough roads. We remove the old glass, clean the frame, then fit and seal the new glass.', 'चर्किएको सिसा खराब बाटोमा झन् चर्कन्छ। पुरानो सिसा निकालेर फ्रेम सफा गर्छौँ र नयाँ टाँस्छौँ।'],
       signs: [['A crack in the glass is getting bigger', 'बढ्दै गएको चर्को'], ['Water leaks in around the glass', 'किनाराबाट पानी चुहिने'], ['You hear wind noise when you drive fast', 'गतिमा हावाको आवाज आउने'], ['A side or back window is broken', 'छेउ वा पछाडिको सिसा फुटेको']],
@@ -125,7 +127,7 @@
       signsH: ['When to wash your vehicle', 'कहिले धुने'],
       signs: [['Before you pick up passengers', 'यात्रु लिनुअघि'], ['After driving on muddy or dusty roads', 'हिलो वा धुलो बाटोपछि'], ['Before painting or body repair', 'रङ वा बडीको कामअघि'], ['After a repair', 'मर्मत सकिएपछि']],
       work: [['Wash and rinse the outside', 'बाहिरी भाग धुने र पखाल्ने'], ['Clean the wheels and wheel arches', 'पाङ्ग्रा र पाङ्ग्राको खोल'], ['Clean the windows and mirrors', 'झ्याल र ऐना'], ['Clean the floor, seats and dashboard', 'भुइँ, सिट र ड्यासबोर्ड']],
-      img: 'wash', shots: ['clip:washing', 'van-painted'], also: ['paint', 'service'] }
+      clip: 'wash-bay', img: 'wash', shots: ['wash', 'clip:washing', 'van-painted'], also: ['paint', 'service'] }
   ];
 
   // Extra page text, merged into the dictionaries in store.js. [English, Nepali]
