@@ -57,7 +57,7 @@ function page({ file, title, titleKey, desc, nav, body, bar = true, og = 'yard.j
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)} | Best Auto Craft</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#0b1c44">
+<meta name="theme-color" content="#1d1417">
 <!-- When the site has a domain, make og:image a full https:// address. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)} | Best Auto Craft">
