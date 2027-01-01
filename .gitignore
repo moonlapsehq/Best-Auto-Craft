@@ -1,0 +1,13 @@
+# Full-size Facebook downloads (about 125 MB). The site uses the short clips in public/clips.
+media/originals/
+
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Live data: the database and the admin's uploads
+/data/
+
+.env*
+!.env.example

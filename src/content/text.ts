@@ -1,0 +1,127 @@
+// Every fixed line of text on the public site: [English, Nepali].
+import type { Lang, Pair } from './types.ts';
+
+export const TEXT = {
+  place: ["Pokhara-9, Kaski","पोखरा-९, कास्की"],
+  open: ["Open 24 hours","दिनरात खुला"],
+  navServices: ["Services","सेवाहरू"],
+  navWorkshop: ["Workshop","वर्कशप"],
+  navTrack: ["Track your vehicle","गाडीको अवस्था"],
+  navContact: ["Contact","सम्पर्क"],
+  book: ["Book a visit","समय बुक गर्नुहोस्"],
+  callNow: ["Call 985-6063877","फोन 985-6063877"],
+  h1: ["Toyota HiAce, car and EV repair in Pokhara","पोखरामा टोयोटा हाइएस, कार र ईभी मर्मत"],
+  lead: ["We repair engines, gearboxes, brakes, suspension, body, paint and electrical systems. Call us or book a time before you come.","इन्जिन, गियरबक्स, सस्पेन्सन, बडी र विद्युतीय प्रणाली। फोन गर्नुहोस् वा समय बुक गर्नुहोस्, हामी तपाईंको गाडीका लागि ठाउँ राख्छौँ।"],
+  servicesH: ["Our repair services","हामी के मर्मत गर्छौँ"],
+  workshopH: ["A workshop for vans and cars","भ्यान र कार मर्मत गर्ने वर्कशप"],
+  workshopP: ["We have covered space for many Toyota HiAce vans and cars, and a steel ramp that lets our mechanics work underneath them.","छानामुनि टोयोटा हाइएस र कार राख्ने ठाउँ र मुनिबाट काम गर्न फलामे र्‍याम्प छ।"],
+  nightP: ["We are open 24 hours. If your vehicle breaks down at night, call us.","गाडी राति पनि चल्छन्, त्यसैले हामी पनि खुला छौँ। राति बिग्रियो भने फोन गर्नुहोस्।"],
+  crewP: ["These are the people who repair your vehicle.","तपाईंको गाडी मर्मत गर्ने हाम्रो टोली।"],
+  bookH: ["Book a visit","समय बुक गर्नुहोस्"],
+  bookP: ["If your vehicle cannot be driven, please call us instead of booking.","गाडी चल्दैन भने सिधै फोन गर्नुहोस्।"],
+  how1: ["Choose a time","समय छान्नुहोस्"],
+  how1p: ["Tell us what is wrong and when you can come.","के बिग्रियो र कहिले आउनुहुन्छ बताउनुहोस्।"],
+  how2: ["Bring your vehicle","गाडी ल्याउनुहोस्"],
+  how2p: ["Our workshop is next to the Transport Office at Prithvi Chowk.","हामी पृथ्वीचोकको यातायात कार्यालयसँगै छौँ।"],
+  how3: ["Check the progress","काम हेर्दै गर्नुहोस्"],
+  how3p: ["Use your number plate to see if your vehicle is ready.","गाडीको नम्बर प्लेटबाट गाडी तयार भयो कि भएन हेर्नुहोस्।"],
+  skip: ["Skip to main content","सेवाहरूमा जानुहोस्"],
+  menu: ["Menu","मेनु"],
+  callShort: ["Call now","फोन गर्नुहोस्"],
+  customers: ["For customers","ग्राहकका लागि"],
+  follow: ["Follow us on Facebook","फेसबुकमा हामीलाई पछ्याउनुहोस्"],
+  about: ["We repair and service Toyota HiAce vans, cars and electric vehicles in Pokhara.","पोखरामा टोयोटा हाइएस, कार र विद्युतीय गाडीको मर्मत तथा सर्भिसिङ।"],
+  vehicle: ["Which vehicle do you have?","तपाईंको गाडी"],
+  hiace: ["Toyota HiAce","टोयोटा हाइएस"],
+  car: ["Car","कार"],
+  ev: ["Electric car or van (EV)","विद्युतीय कार वा भ्यान (ईभी)"],
+  work: ["What is the problem?","के काम गर्नुपर्छ?"],
+  workHint: ["Choose one or more. If you are not sure, leave this empty and we will check the whole vehicle.","थाहा छैन भने खाली छोड्नुहोस्, हामी जाँच्छौँ।"],
+  inspect: ["Full check-up","पूरै जाँच"],
+  plate: ["Number plate","नम्बर प्लेट"],
+  day: ["Which day will you come?","दिन"],
+  time: ["What time will you come?","आउने समय"],
+  choose: ["Choose a time","समय छान्नुहोस्"],
+  full: ["full","भरियो"],
+  name: ["Your name","तपाईंको नाम"],
+  phone: ["Mobile number","मोबाइल नम्बर"],
+  submit: ["Confirm booking","बुक गर्नुहोस्"],
+  ePlate: ["Please enter your number plate.","गाडीको नम्बर लेख्नुहोस्।"],
+  eTime: ["Please choose a time.","आउने समय छान्नुहोस्।"],
+  eName: ["Please enter your name.","आफ्नो नाम लेख्नुहोस्।"],
+  ePhone: ["Please enter a 10-digit mobile number that starts with 9.","९ बाट सुरु हुने १० अङ्कको मोबाइल नम्बर लेख्नुहोस्।"],
+  booked: ["We have received your booking","तपाईंको बुकिङ प्राप्त भयो"],
+  keep: ["We will check it and confirm with you by phone. After that, use your number plate to check the progress of your vehicle.","हामी हेरेर फोनबाट पक्का गर्छौँ। त्यसपछि गाडीको नम्बर प्लेटबाट काम कहाँ पुग्यो हेर्न सकिन्छ।"],
+  trackThis: ["Check progress","यो गाडी हेर्नुहोस्"],
+  trackH: ["Track your vehicle","गाडीको अवस्था"],
+  trackP: ["Enter your number plate to see how the repair is going.","मर्मत कहाँ पुग्यो हेर्न गाडीको नम्बर प्लेट लेख्नुहोस्।"],
+  find: ["Check progress","अवस्था हेर्नुहोस्"],
+  notFound: ["We could not find a vehicle with this number plate in our workshop. Please check it and try again, or call us.","यो नम्बर प्लेटको गाडी वर्कशपमा भेटिएन। नम्बर हेरेर फेरि प्रयास गर्नुहोस्, वा फोन गर्नुहोस्।"],
+  seeAll: ["Watch more videos on Facebook","फेसबुक पेजमा थप भिडियो"],
+  bookInspect: ["Book a check-up","जाँच बुक गर्नुहोस्"],
+  contactH: ["Contact","सम्पर्क"],
+  address: ["Address","ठेगाना"],
+  findH: ["Find us at Prithvi Chowk","पृथ्वीचोकमा भेट्नुहोस्"],
+  addr: ["Next to the Transport Office, Prithvi Chowk, Pokhara-9","यातायात कार्यालयसँगै, पृथ्वीचोक, पोखरा-९"],
+  findP: ["The red pin on the map shows our workshop. If you cannot find it, please call us.","रातो पिन हाम्रो वर्कशप हो, यातायात कार्यालयको ठीक छेउमा। गेट भेटिएन भने फोन गर्नुहोस्।"],
+  directions: ["Get directions","बाटो हेर्नुहोस्"],
+  allServices: ["All services","सबै सेवा"],
+  finderH: ["Where is the problem?","समस्या कहाँ छ?"],
+  playClip: ["Play video","भिडियो चलाउनुहोस्"],
+  vanPhoto: ["Vehicle photos:","गाडीका फोटो:"],
+  vanEdited: ["(edited)","(सम्पादित)"],
+  seeJob: ["See details","यो काम हेर्नुहोस्"],
+  recentH: ["Inside the workshop","वर्कशपभित्र"],
+  recentP: ["Short videos of real repairs in our workshop.","हाम्रै यार्डका वास्तविक कामका छोटा भिडियो।"],
+  nightH: ["Open all night","रातभर खुला"],
+  knowMore: ["See our workshop","वर्कशप हेर्नुहोस्"],
+  haveH: ["Is your vehicle already with us?","गाडी हामीकहाँ छ?"],
+  haveP: ["Use your number plate to check the progress of the repair.","गाडीको नम्बर प्लेटबाट काम कहाँ पुग्यो हेर्नुहोस्।"],
+  servicesP: ["Choose a service to see the warning signs, the work we do and how long it usually takes.","चौध किसिमका काम, एउटै यार्ड। लक्षण, हामी के गर्छौँ र कति समय लाग्छ हेर्न काम खोल्नुहोस्।"],
+  signsH: ["Signs of a problem","यी लक्षण हेर्नुहोस्"],
+  doH: ["What we do","हामी के गर्छौँ"],
+  takes: ["Usually takes","सामान्यतया लाग्ने समय"],
+  jobsH: ["Photos from our workshop","हाम्रो वर्कशपबाट"],
+  alsoSee: ["Related services","प्रायः सँगै गरिने काम"],
+  unsureH: ["Not sure what is wrong?","के बिग्रियो थाहा छैन?"],
+  unsureP: ["Book a check-up, or call us and tell us what you hear, see or feel.","जाँच बुक गर्नुहोस्, वा फोन गरेर आवाज कस्तो छ भन्नुहोस्।"],
+  videosH: ["More videos from our workshop","यार्डका थप दृश्य"],
+  crewH: ["Our team","हाम्रो टोली"],
+  another: ["Book another vehicle","अर्को गाडी बुक गर्नुहोस्"],
+  pending: ["We have your booking and will confirm it soon.","तपाईंको बुकिङ आएको छ। हामी चाँडै पक्का गर्छौँ।"],
+  sendWa: ["Send booking on WhatsApp","बुकिङ ह्वाट्सएपमा पठाउनुहोस्"],
+  busy: ["Too many tries. Please wait a minute and try again.","धेरै पटक प्रयास भयो। एक मिनेटपछि फेरि प्रयास गर्नुहोस्।"],
+  failed: ["Something went wrong. Please try again or call us.","केही समस्या भयो। फेरि प्रयास गर्नुहोस् वा फोन गर्नुहोस्।"],
+  faqH: ["Common questions","धेरै सोधिने प्रश्न"],
+  home: ["Home","गृहपृष्ठ"],
+  staff: ["Staff login","कर्मचारी लगइन"],
+  lost: ["We could not find this page","यो पेज भेटिएन"]
+} satisfies Record<string, Pair>;
+
+export type TextKey = keyof typeof TEXT;
+
+export const STAGES: Pair[] = [
+  ["Booked","दर्ता"],
+  ["Checking","जाँच"],
+  ["Repairing","मर्मत"],
+  ["Test drive","रोड टेस्ट"],
+  ["Ready","तयार"]
+];
+
+export const STAGE_SAY: Pair[] = [
+  ["Your booking is confirmed. Please bring your vehicle.","हामी तपाईंको गाडी कुरिरहेका छौँ।"],
+  ["A mechanic is checking your vehicle.","मेकानिकले गाडी जाँच्दै हुनुहुन्छ।"],
+  ["We are repairing your vehicle.","मर्मतको काम भइरहेको छ।"],
+  ["We are test driving your vehicle.","चलाएर जाँचिँदै छ।"],
+  ["Your vehicle is ready. You can collect it now.","गाडी लैजान तयार छ।"]
+];
+
+// Electric vehicles get their own three jobs on the booking form.
+export const EV_PARTS: Record<string, Pair> = {
+  battery: ["Battery pack", "ब्याट्री प्याक"],
+  motor: ["Motor and controller", "मोटर र कन्ट्रोलर"],
+  charging: ["Charging", "चार्जिङ"]
+};
+
+export const pick = (lang: Lang, pair: Pair) => pair[lang === 'ne' ? 1 : 0];
+export const t = (lang: Lang, key: TextKey) => pick(lang, TEXT[key]);
