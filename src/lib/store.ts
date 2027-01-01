@@ -14,7 +14,7 @@ export const LAST_STAGE = 4;
 
 export interface Photo { id: number; src: string; width: number; height: number; alt: string; caption: Pair; y: number; cover: boolean }
 export interface Video { src: string; poster: string | null; width: number; height: number; alt: string; caption: Pair; added: string }
-export interface ServiceContent { id: ServiceId; lead: Pair; cover: Photo | null; gallery: Photo[]; video: Video | null; updated: string }
+export interface ServiceContent { id: ServiceId; lead: Pair; time: Pair; cover: Photo | null; gallery: Photo[]; video: Video | null; updated: string }
 export interface Vehicle { id: number; plate: string; type: Ride; parts: string[]; stage: number; name: string; phone: string; note: string; day: string; updated: string }
 export type BookingStatus = 'new' | 'approved' | 'rejected';
 export interface Booking extends BookingInput { id: number; status: BookingStatus; whatsapp: string; created: string }
@@ -33,6 +33,7 @@ const SCHEMA = [
     video_src TEXT, video_poster TEXT, video_width INTEGER, video_height INTEGER, video_alt TEXT, video_en TEXT, video_ne TEXT, video_added TEXT,
     updated TEXT NOT NULL
   )`,
+  'ALTER TABLE services ADD COLUMN IF NOT EXISTS time_en TEXT, ADD COLUMN IF NOT EXISTS time_ne TEXT',
   `CREATE TABLE IF NOT EXISTS photos (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, service TEXT NOT NULL REFERENCES services(id), src TEXT NOT NULL, width INTEGER NOT NULL, height INTEGER NOT NULL,
     alt TEXT NOT NULL, caption_en TEXT NOT NULL, caption_ne TEXT NOT NULL, y INTEGER NOT NULL DEFAULT 50, cover BOOLEAN NOT NULL DEFAULT false
@@ -70,10 +71,12 @@ const one = async (sql: string, ...args: Arg[]): Promise<Row | undefined> => (aw
 
 export async function ping() { await all('SELECT 1'); }
 
-// Gives each service its starting description. Photos and videos are added in the dashboard.
+// Gives each service its starting description and usual time. Photos and videos are added in the dashboard.
 async function seed(q: Query) {
-  for (const s of SERVICES)
+  for (const s of SERVICES) {
     await q('INSERT INTO services (id, lead_en, lead_ne, updated) VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING', s.id, ...s.lead, now());
+    await q('UPDATE services SET time_en = $1, time_ne = $2 WHERE id = $3 AND (time_en IS NULL OR time_ne IS NULL)', ...s.time, s.id);
+  }
   // The first version listed sample pictures that came with the code. Those files are gone, so their entries go too.
   await q("DELETE FROM photos WHERE src LIKE '/photos/%'");
   await q(`UPDATE services SET video_src=NULL, video_poster=NULL, video_width=NULL, video_height=NULL, video_alt=NULL, video_en=NULL, video_ne=NULL, video_added=NULL
@@ -89,15 +92,16 @@ export async function getServices(): Promise<Record<ServiceId, ServiceContent>> 
   return Object.fromEntries((await all('SELECT * FROM services')).map(r => {
     const mine = (photos.get(r.id) ?? []).map(toPhoto), cover = mine.find(p => p.cover) ?? null, gallery = mine.filter(p => !p.cover);
     const video: Video | null = r.video_src ? { src: r.video_src, poster: r.video_poster, width: r.video_width, height: r.video_height, alt: r.video_alt, caption: [r.video_en, r.video_ne], added: r.video_added } : null;
-    return [r.id, { id: r.id, lead: [r.lead_en, r.lead_ne], cover, gallery, video, updated: r.updated }];
+    return [r.id, { id: r.id, lead: [r.lead_en, r.lead_ne], time: [r.time_en, r.time_ne], cover, gallery, video, updated: r.updated }];
   })) as unknown as Record<ServiceId, ServiceContent>;
 }
 
 const touch = (q: Query, id: string) => q('UPDATE services SET updated = $1 WHERE id = $2', now(), id);
 
-export async function setLead(id: ServiceId, lead: Pair) {
+export async function setDetails(id: ServiceId, lead: Pair, time: Pair) {
   if (!lead[0] || !lead[1]) throw new StoreError('Please fill in the description in both languages.');
-  await all('UPDATE services SET lead_en = $1, lead_ne = $2, updated = $3 WHERE id = $4', ...lead, now(), id);
+  if (!time[0] || !time[1]) throw new StoreError('Please fill in the usual time in both languages.');
+  await all('UPDATE services SET lead_en = $1, lead_ne = $2, time_en = $3, time_ne = $4, updated = $5 WHERE id = $6', ...lead, ...time, now(), id);
 }
 
 export async function addPhoto(id: ServiceId, p: { src: string; width: number; height: number; alt: string; caption: Pair; y?: number }) {
@@ -117,6 +121,17 @@ export async function editPhoto(photoId: number, alt: string, caption: Pair) {
     if (!p) throw new StoreError('That photo no longer exists.');
     await touch(q, p.service);
   });
+}
+
+/** Swaps the picture itself. Its captions, place and cover setting stay. */
+export async function replacePhoto(id: ServiceId, photoId: number, p: { src: string; width: number; height: number }) {
+  await removeFile(await change(async q => {
+    const [old] = await q('SELECT src FROM photos WHERE id = $1 AND service = $2', photoId, id);
+    if (!old) throw new StoreError('That photo no longer exists.');
+    await q('UPDATE photos SET src = $1, width = $2, height = $3, y = 50 WHERE id = $4', p.src, p.width, p.height, photoId);
+    await touch(q, id);
+    return old.src;
+  }));
 }
 
 export async function setCover(photoId: number) {

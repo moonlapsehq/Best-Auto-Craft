@@ -34,8 +34,8 @@ export const SERVICE_TITLE: Record<Service['id'], string> = {
   ac: 'Car and van AC repair', electrical: 'Auto electrical repair', ev: 'Electric vehicle (EV) repair', body: 'Body and dent repair', paint: 'Car and van painting', glass: 'Windscreen and glass replacement', wash: 'Car and van wash'
 };
 
-export function serviceFaq(lang: Lang, s: Service): Question[] {
-  const work = WORK[s.id], naam = s.name[1], [time, samaya] = s.time;
+export function serviceFaq(lang: Lang, s: Service, usual: Pair): Question[] {
+  const work = WORK[s.id], naam = s.name[1], [time, samaya] = usual;
   const signs = (i: 0 | 1) => s.signs.map(x => x[i]);
   return say(lang, [
     { q: [`How long does ${work} take in Pokhara?`, `${naam}: काममा कति समय लाग्छ?`],

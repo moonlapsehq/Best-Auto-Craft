@@ -54,8 +54,31 @@ async function inspect(file: File): Promise<{ width: number; height: number; pos
   } catch { return null; } finally { v.removeAttribute('src'); URL.revokeObjectURL(url); }
 }
 
-export function Upload({ service, kind, label }: { service: string; kind: 'photo' | 'video'; label: string }) {
-  const router = useRouter(), [busy, setBusy] = useState(false), [error, setError] = useState('');
+async function send(data: FormData) {
+  const res = await fetch('/admin/upload', { method: 'POST', body: data });
+  if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? 'The upload failed. Please try again.');
+}
+
+/** Swaps one photo's picture as soon as a file is chosen. */
+export function ChangePicture({ service, photo }: { service: string; photo: number }) {
+  const router = useRouter(), input = useRef<HTMLInputElement>(null), [busy, setBusy] = useState(false), [error, setError] = useState('');
+  async function change(file?: File) {
+    if (!file) return;
+    setError(''); setBusy(true);
+    try {
+      const data = new FormData();
+      data.set('service', service); data.set('kind', 'photo'); data.set('replace', String(photo)); data.set('file', file);
+      await send(data); router.refresh();
+    } catch (err) { setError(err instanceof Error ? err.message : 'The upload failed.'); }
+    input.current!.value = ''; setBusy(false);
+  }
+  return <div className="swap"><input ref={input} type="file" accept="image/jpeg,image/png,image/webp" style={{ display: 'none' }} aria-label="New picture" onChange={e => change(e.target.files?.[0])} />
+    <button className="btn ghost" type="button" disabled={busy} onClick={() => input.current!.click()}>{busy ? 'Uploading…' : 'Change picture'}</button>{error && <p className="err" role="alert">{error}</p>}</div>;
+}
+
+/** A button that opens the form for a new photo or video. The form closes again once the upload is done. */
+export function Upload({ service, kind, open: openLabel, label }: { service: string; kind: 'photo' | 'video'; open: string; label: string }) {
+  const router = useRouter(), [open, setOpen] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState('');
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget, data = new FormData(form), file = data.get('file') as File;
@@ -69,15 +92,15 @@ export function Upload({ service, kind, label }: { service: string; kind: 'photo
         data.set('width', String(info.width)); data.set('height', String(info.height));
         if (info.poster) data.set('poster', info.poster, 'poster.jpg');
       }
-      const res = await fetch('/admin/upload', { method: 'POST', body: data });
-      if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? 'The upload failed. Please try again.');
-      form.reset(); router.refresh();
+      await send(data);
+      setOpen(false); router.refresh();
     } catch (err) { setError(err instanceof Error ? err.message : 'The upload failed.'); }
     setBusy(false);
   }
-  return <form onSubmit={submit}><fieldset disabled={busy}><div className="fields">
-    <label className="full">File<input type="file" name="file" required accept={kind === 'photo' ? 'image/jpeg,image/png,image/webp' : 'video/mp4'} /></label>
+  if (!open) return <div className="actions"><button className="btn" type="button" onClick={() => setOpen(true)}>{openLabel}</button></div>;
+  return <form className="addnew" onSubmit={submit}><fieldset disabled={busy}><div className="fields">
+    <label className="full">File<input type="file" name="file" required autoFocus accept={kind === 'photo' ? 'image/jpeg,image/png,image/webp' : 'video/mp4'} /></label>
     <label>Caption in English<input name="caption_en" maxLength={200} /></label><label>Caption in Nepali<input name="caption_ne" lang="ne" maxLength={200} /></label>
     <label>What it shows, for Google and screen readers<input name="alt" maxLength={200} /></label>
-  </div>{kind === 'video' && <p style={{ marginTop: 14 }}>The video is made smaller and its sound is removed automatically. This can take a minute.</p>}<div className="actions"><button className="btn">{busy ? 'Uploading…' : label}</button></div></fieldset>{error && <p className="err" role="alert">{error}</p>}</form>;
+  </div>{kind === 'video' && <p style={{ marginTop: 14 }}>The video is made smaller and its sound is removed automatically. This can take a minute.</p>}<div className="actions"><button className="btn">{busy ? 'Uploading…' : label}</button><button className="btn ghost" type="button" onClick={() => { setError(''); setOpen(false); }}>Cancel</button></div></fieldset>{error && <p className="err" role="alert">{error}</p>}</form>;
 }

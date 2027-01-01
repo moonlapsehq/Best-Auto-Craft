@@ -24,7 +24,7 @@ export default async function Services({ params }: Props) {
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: pick(lang, s.name), url: abs(href(lang, `/services/${s.id}`)) })) }} />
       <header className="top job"><div className="wrap"><div className="jobtext"><h1>{t(lang, 'servicesH')}</h1><p>{t(lang, 'servicesP')}</p></div><Scan lang={lang} /></div></header>
       <div className="wrap groups">{(Object.keys(GROUPS) as GroupId[]).map(g => <section key={g}><h2>{pick(lang, GROUPS[g])}</h2><div className="cards">
-        {SERVICES.filter(s => s.group === g).map(s => <Card key={s.id} lang={lang} s={s} cover={content[s.id].cover} />)}</div></section>)}</div>
+        {SERVICES.filter(s => s.group === g).map(s => <Card key={s.id} lang={lang} s={s} content={content[s.id]} />)}</div></section>)}</div>
       <Unsure lang={lang} />
     </Shell>
   );

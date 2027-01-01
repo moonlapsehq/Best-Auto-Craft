@@ -33,7 +33,7 @@ export default async function Home({ params }: Props) {
           <ul className="where"><li><Icon name="pin" /><span>{t(lang, 'place')}</span></li><li><Icon name="clock" /><span>{t(lang, 'open')}</span></li></ul>
         </div></div>
       </section>
-      <Finder lang={lang} content={Object.fromEntries(Object.values(services).map(s => [s.id, { lead: pick(lang, s.lead), cover: s.cover }]))} />
+      <Finder lang={lang} content={Object.fromEntries(Object.values(services).map(s => [s.id, { lead: pick(lang, s.lead), time: pick(lang, s.time), cover: s.cover }]))} />
       {reel.length > 0 && <section className="recent"><div className="wrap">
         <div><h2>{t(lang, 'recentH')}</h2><p>{t(lang, 'recentP')}</p><a className="textlink" href={REELS} target="_blank" rel="noopener">{t(lang, 'seeAll')}</a></div>
         <div className="reel">{reel.map(s => <figure key={s.id}><Clip video={s.video!} playLabel={t(lang, 'playClip')} /><figcaption><a href={href(lang, `/services/${s.id}`)}>{pick(lang, serviceById(s.id)!.name)}</a><span>{pick(lang, s.video!.caption)}</span></figcaption></figure>)}</div>
