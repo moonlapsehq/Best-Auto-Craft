@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, existsSync } from 'node:fs';
+import { mkdtempSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { plateKey, validPlate } from './plate.ts';
@@ -39,28 +39,28 @@ test('bad bookings are caught', () => {
   assert.deepEqual(booking({ parts: ['battery', 'constructor', 'brakes', 7] }).parts, ['brakes']); // a battery is not on a diesel van
 });
 
-test('every service starts with one cover, at most six photos and at most one video', async () => {
+test('services start without photos or videos', async () => {
   const all = Object.values(await store.getServices());
   assert.equal(all.length, 14);
-  for (const s of all) {
-    assert.ok(s.cover.cover && !s.gallery.some(p => p.cover));
-    for (const p of [s.cover, ...s.gallery]) assert.ok(existsSync('public' + p.src), p.src);
-    if (s.video) assert.ok(existsSync('public' + s.video.src) && existsSync('public' + s.video.poster), s.id);
-  }
+  for (const s of all) assert.ok(s.lead[0] && s.lead[1] && !s.cover && !s.gallery.length && !s.video, s.id);
 });
 
 test('photo limit and cover rules', async () => {
-  const add = () => store.addPhoto('brakes', { src: '/media/x.webp', width: 10, height: 10, alt: 'x', caption: ['', ''] });
-  await add(); await add(); await add();
-  await assert.rejects(add, /already has 6 photos/);
-  const before = (await store.getServices()).brakes;
-  await assert.rejects(() => store.deletePhoto(before.cover.id), /This is the cover/);
+  const add = (n: number) => store.addPhoto('brakes', { src: `/media/${n}.webp`, width: 10, height: 10, alt: 'x', caption: ['', ''] });
+  const brakes = async () => (await store.getServices()).brakes;
+  await add(1);
+  assert.equal((await brakes()).cover?.src, '/media/1.webp'); // the first photo is the cover
+  for (const n of [2, 3, 4, 5, 6]) await add(n);
+  await assert.rejects(() => add(7), /already has 6 photos/);
+  const before = await brakes();
+  assert.equal(before.gallery.length, 5);
+  await assert.rejects(() => store.deletePhoto(before.cover!.id), /This is the cover/);
   await store.setCover(before.gallery[0].id);
-  const after = (await store.getServices()).brakes;
-  assert.equal(after.cover.id, before.gallery[0].id);
-  assert.equal(after.gallery.length, 5);
-  await store.deletePhoto(before.cover.id);
-  assert.equal((await store.getServices()).brakes.gallery.length, 4);
+  const after = await brakes();
+  assert.equal(after.cover!.id, before.gallery[0].id);
+  for (const p of after.gallery) await store.deletePhoto(p.id);
+  await store.deletePhoto(after.cover!.id); // the last one may go, cover or not
+  assert.equal((await brakes()).cover, null);
 });
 
 test('a video is replaced, never added to', async () => {

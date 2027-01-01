@@ -94,6 +94,7 @@ export const TEXT = {
   failed: ["Something went wrong. Please try again or call us.","केही समस्या भयो। फेरि प्रयास गर्नुहोस् वा फोन गर्नुहोस्।"],
   faqH: ["Common questions","धेरै सोधिने प्रश्न"],
   home: ["Home","गृहपृष्ठ"],
+  madeBy: ["Website by","वेबसाइट निर्माण:"],
   staff: ["Staff login","कर्मचारी लगइन"],
   lost: ["We could not find this page","यो पेज भेटिएन"]
 } satisfies Record<string, Pair>;

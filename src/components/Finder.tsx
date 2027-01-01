@@ -11,7 +11,7 @@ import { calm, setRide, useRide } from './ride.ts';
 import { Vehicle } from './Vehicle.tsx';
 
 /** "Where is the problem?": picking a part lights it up, and parts behind the bodywork switch the van to x-ray. */
-export function Finder({ lang, content }: { lang: Lang; content: Record<string, { lead: string; cover: Photo }> }) {
+export function Finder({ lang, content }: { lang: Lang; content: Record<string, { lead: string; cover: Photo | null }> }) {
   const kind = useRide(), [now, setNow] = useState<ServiceId>('gearbox'), [hover, setHover] = useState<ServiceId | null>(null);
   const [scan, setScan] = useState(false), [warm, setWarm] = useState(false), [leaving, setLeaving] = useState(false);
   const viewer = useRef<HTMLDivElement>(null), name = (id: ServiceId) => pick(lang, serviceById(id)!.name);

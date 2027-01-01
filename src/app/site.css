@@ -145,6 +145,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;ba
 .card{display:block;overflow:hidden;border-radius:10px;color:var(--ink);background:var(--soft);text-decoration:none}
 .card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:center}
 .card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}.card:hover img{transform:scale(1.03)}
+.nophoto{display:grid;place-items:center;aspect-ratio:4/3;background:var(--deep);border-radius:6px}.card .nophoto,.tiles .nophoto{border-radius:0}.nophoto img,.card .nophoto img,.readout .nophoto img,.tiles .nophoto img{width:34%;height:auto;aspect-ratio:1;border-radius:50%}
 .card span{position:relative;display:block;padding:16px 20px 14px;background:var(--soft)}
 .card b{display:block;font-size:26px;line-height:1.2;font-stretch:112%}.card small{font-size:18px;opacity:.75}.card:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--red)}
 
@@ -207,7 +208,7 @@ fieldset{margin-bottom:34px;min-width:0}legend,.pair label,#trackform label{disp
 .foot h2{color:#fff;font-size:19px;font-weight:700;letter-spacing:0;margin-bottom:14px}
 .foot li,.foot address p{margin-bottom:9px}.foot address{font-style:normal;overflow-wrap:anywhere}.foot .footgrid a{text-decoration:none}.foot a:hover{color:#fff;text-decoration:underline!important;text-underline-offset:4px}
 .two{columns:2;column-gap:28px}.two li{break-inside:avoid}
-.legal{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:48px;font-size:15px;color:#cbbcae}.legal a{margin-left:auto}
+.legal{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:48px;font-size:15px;color:#cbbcae}.legal a{margin-left:auto}.legal .made a{margin-left:0;color:var(--glow);font-weight:600}
 
 /* Workshop board (staff) */
 .boardpage{background:var(--field);color:#fff;min-height:100vh;display:flex;flex-direction:column}.boardpage main{flex:1;padding:40px max(20px,calc((100vw - 1400px)/2))}.boardpage .foot{padding-block:20px}

@@ -8,7 +8,7 @@ Next.js (App Router), TypeScript, Node 24 and Postgres. Runs on Coolify, with it
 
 ```
 npm install
-cp .env.example .env.local    # then fill in ADMIN_PASSWORD and SESSION_SECRET
+cp .env.example .env.local    # then fill in ADMIN_EMAIL, ADMIN_PASSWORD and SESSION_SECRET
 npm run dev                   # http://localhost:3000, dashboard at /admin
 ```
 
@@ -20,7 +20,7 @@ Checks: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`.
 - `src/app/admin`: dashboard
   - **Vehicles**: add vehicles by number plate and move them through the steps. Customers see the step on "Track your vehicle"
   - **Bookings**: edit, approve or reject. Approving puts the vehicle on the board
-  - **Services**: description, up to 6 photos (one is the cover) and one video for each service
+  - **Services**: description, up to 6 photos (the first is the cover) and one video for each service. The logo stands in until there is a photo
 - `src/content`: fixed text in English and Nepali, services, and the van drawings
 - `src/lib/store.ts`: the only file that touches storage. The tables are at the top, and are made when the site starts
 - `src/lib/db.ts`: the Postgres connection. In development, with no `DATABASE_URL`, a small Postgres runs inside Node

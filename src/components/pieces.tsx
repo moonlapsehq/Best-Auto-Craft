@@ -14,10 +14,10 @@ export const Pic = ({ photo, sizes, eager }: { photo: Photo; sizes: string; eage
   <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes={sizes} loading={eager ? 'eager' : 'lazy'} style={{ '--y': `${photo.y}%` } as CSSProperties} />
 );
 
-/** Covers are 4:3 and always shown whole. */
-export const Cover = ({ photo }: { photo: Photo }) => <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 700px) 100vw, 45vw" />;
+/** Covers are 4:3 and always shown whole. Until a service has photos, the logo stands in. */
+export const Cover = ({ photo }: { photo: Photo | null }) => !photo ? <div className="nophoto"><Image src="/photos/logo.webp" alt="" width={120} height={120} /></div> : <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 700px) 100vw, 45vw" />;
 
-export const Card = ({ lang, s, cover }: { lang: Lang; s: Service; cover: Photo }) => (
+export const Card = ({ lang, s, cover }: { lang: Lang; s: Service; cover: Photo | null }) => (
   <a className="card" href={href(lang, `/services/${s.id}`)}><Cover photo={cover} /><span><b>{pick(lang, s.name)}</b><small>{pick(lang, s.time)}</small></span></a>
 );
 

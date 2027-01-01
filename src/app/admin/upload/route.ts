@@ -31,7 +31,9 @@ export async function POST(req: Request) {
     if (kind === 'photo') {
       const img = await toWebp(data, 1600).catch(() => null);
       if (!img) return no('This picture could not be read. Please use a JPG, PNG or WebP file.');
-      await store.addPhoto(s.id, { src: await save(img.data, 'webp'), width: img.info.width, height: img.info.height, alt, caption });
+      // y: the height, in percent, that stays in view when the photo is cropped.
+      const y = Math.min(100, Math.max(0, Math.round(Number(fd.get('y') ?? 50)) || 0));
+      await store.addPhoto(s.id, { src: await save(img.data, 'webp'), width: img.info.width, height: img.info.height, alt, caption, y });
     } else {
       if (data.toString('latin1', 4, 8) !== 'ftyp') return no('Please use an MP4 video.');
       const width = Math.trunc(Number(fd.get('width'))), height = Math.trunc(Number(fd.get('height')));
