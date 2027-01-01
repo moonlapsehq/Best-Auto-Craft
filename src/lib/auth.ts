@@ -1,4 +1,4 @@
-// One shared staff password for phase 1. Phase 2 can swap this file for Supabase Auth.
+// One shared staff password.
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';

@@ -7,6 +7,7 @@ import { plateKey, validPlate } from './plate.ts';
 import { bookingDays, dayText, timeText } from './dates.ts';
 import { readBooking } from './booking.ts';
 
+delete process.env.DATABASE_URL; // never the real database
 process.env.DATA_DIR = mkdtempSync(path.join(os.tmpdir(), 'bac-test-'));
 const store = await import('./store.ts');
 
@@ -90,6 +91,13 @@ test('booking to approval to tracking to collection', async () => {
   assert.deepEqual(await store.track('GA 1 KHA 42'), { state: 'none' });
   await store.addVehicle({ ...booking(), stage: 1, note: '' }); // the same van comes back
   assert.equal((await store.listVehicles()).length, 1);
+});
+
+test('two bookings at the same moment cannot share the last place', async () => {
+  const at = { day: days[4], slot: '07:00' };
+  const made = await Promise.all(['D 1', 'D 2', 'D 3', 'D 4'].map(plate => store.addBooking(booking({ ...at, plate }))));
+  assert.equal(made.filter(Boolean).length, 2);
+  for (const b of made) if (b) await store.deleteBooking(b.id);
 });
 
 test('a time slot fills up, and rejecting frees it', async () => {

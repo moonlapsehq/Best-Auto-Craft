@@ -2,7 +2,7 @@
 
 Website and staff dashboard for Best Auto Craft, a Toyota HiAce, car and EV workshop in Pokhara-9.
 
-Next.js (App Router), TypeScript and Node 24. Data is in SQLite for now and moves to Supabase in phase 2.
+Next.js (App Router), TypeScript, Node 24 and Postgres. Runs on Coolify, with its own database inside the shared Supabase.
 
 ## Run it
 
@@ -22,29 +22,31 @@ Checks: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`.
   - **Bookings**: edit, approve or reject. Approving puts the vehicle on the board
   - **Services**: description, up to 6 photos (one is the cover) and one video for each service
 - `src/content`: fixed text in English and Nepali, services, and the van drawings
-- `src/lib/store.ts`: the only file that touches storage
+- `src/lib/store.ts`: the only file that touches storage. The tables are at the top, and are made when the site starts
+- `src/lib/db.ts`: the Postgres connection. In development, with no `DATABASE_URL`, a small Postgres runs inside Node
 - `src/lib/seo.ts`, `faq.ts`, `src/app/sitemap.ts`, `robots.ts`, `llms.txt`: search and answer engines
-- `data/`: the live database and uploads. Not in git: **back it up**
+- `data/`: the development database, and uploads. Not in git
 
 A plate matches however it is typed: `GA 1 KHA 0042`, `ga-1-kha-42` and `ग १ ख ००४२` are the same vehicle. Tracking shows the plate, type, work and step, never the owner's name or phone number.
 
-## Put it on a server
+## Put it on Coolify
 
-1. Node 24 or newer. Copy `.env.example` to `.env.production.local` and fill it in, including `SITE_URL`. Until `SITE_URL` is set, the site tells search engines to stay away.
-2. `npm ci && npm run build && npm start`, kept running by systemd or pm2. Run one copy only: SQLite and the limits on repeated tries expect a single server.
-3. nginx in front, with HTTPS (staff sign-in needs it):
+1. Create the database and its login inside the shared Supabase, as `postgres`. Run the lines one at a time; the last one stops the other projects' logins from connecting:
 
+   ```sql
+   CREATE ROLE best_auto_craft_owner LOGIN PASSWORD '...';
+   GRANT best_auto_craft_owner TO postgres;
+   CREATE DATABASE best_auto_craft OWNER best_auto_craft_owner;
+   REVOKE ALL ON DATABASE best_auto_craft FROM PUBLIC;
    ```
-   client_max_body_size 60m;
-   location / {
-     proxy_pass http://127.0.0.1:3000;
-     proxy_set_header Host $host;
-     proxy_set_header X-Real-IP $remote_addr;
-     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-     proxy_set_header X-Forwarded-Proto $scheme;
-   }
-   ```
-4. Add the site to Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`.
+2. Add the app from GitHub with the **Dockerfile** build pack, port 3000, connected to the same Docker network as the database.
+3. Add a persistent volume at `/data`. Without it, every deploy deletes the uploaded photos and videos.
+4. Set the variables from `.env.example`, except `DATA_DIR`. `SITE_URL` must also be available at build time. Until it is set, the site tells search engines to stay away.
+5. Run one copy only: the uploads folder and the limits on repeated tries expect a single server.
+
+`/api/health` answers 200 when the site can reach its database. Back up both the database and the `/data` volume.
+
+Once the domain works, add the site to Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`.
 
 ## WhatsApp
 
@@ -62,10 +64,6 @@ Approve it here: {{6}}
 ```
 
 The dashboard shows whether each message was sent. The Cloud API sends from its own number, which must be different from the one that receives.
-
-## Phase 2: Supabase
-
-Write the functions exported by `src/lib/store.ts` against Supabase (Postgres for the tables, Storage for the uploads); they are already async. The tables are at the top of that file. `src/lib/auth.ts` can move to Supabase Auth at the same time.
 
 ## Before publishing
 

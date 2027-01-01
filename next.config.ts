@@ -6,6 +6,7 @@ const PAGES = ['', '/services', '/services/:id', '/workshop', '/book', '/track',
 const config: NextConfig = {
   experimental: { globalNotFound: true },
   poweredByHeader: false,
+  serverExternalPackages: ['pg', '@electric-sql/pglite'],
   images: { qualities: [75, 90], localPatterns: [{ pathname: '/photos/**', search: '' }, { pathname: '/media/**', search: '' }], minimumCacheTTL: 2_678_400 },
   rewrites: async () => ({ beforeFiles: PAGES.map(p => ({ source: p || '/', destination: '/en' + p })), afterFiles: [], fallback: [] }),
   redirects: async () => [
