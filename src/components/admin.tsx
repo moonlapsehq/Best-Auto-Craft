@@ -79,5 +79,5 @@ export function Upload({ service, kind, label }: { service: string; kind: 'photo
     <label className="full">File<input type="file" name="file" required accept={kind === 'photo' ? 'image/jpeg,image/png,image/webp' : 'video/mp4'} /></label>
     <label>Caption in English<input name="caption_en" maxLength={200} /></label><label>Caption in Nepali<input name="caption_ne" lang="ne" maxLength={200} /></label>
     <label>What it shows, for Google and screen readers<input name="alt" maxLength={200} /></label>
-  </div><div className="actions"><button className="btn">{busy ? 'Uploading…' : label}</button></div></fieldset>{error && <p className="err" role="alert">{error}</p>}</form>;
+  </div>{kind === 'video' && <p style={{ marginTop: 14 }}>The video is made smaller and its sound is removed automatically. This can take a minute.</p>}<div className="actions"><button className="btn">{busy ? 'Uploading…' : label}</button></div></fieldset>{error && <p className="err" role="alert">{error}</p>}</form>;
 }

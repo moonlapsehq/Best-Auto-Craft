@@ -17,6 +17,8 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/public ./public
 COPY --from=build --chown=node:node /app/.next ./.next
 USER node
+# Stop the build here if the picture or video tool is missing, rather than failing on an upload.
+RUN node -e "require('sharp'); require('node:child_process').execFileSync(require('ffmpeg-static'), ['-version'])"
 VOLUME /data
 EXPOSE 3000
 HEALTHCHECK --interval=15s --timeout=6s --start-period=30s --retries=4 \

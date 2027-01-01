@@ -3,6 +3,7 @@ import { serviceById } from '@/content/services.ts';
 import type { Pair } from '@/content/types.ts';
 import { isAdmin } from '@/lib/auth.ts';
 import * as store from '@/lib/store.ts';
+import { prepare } from '@/lib/video.ts';
 
 const MB = 1024 * 1024, MAX = { photo: 15 * MB, video: 50 * MB };
 const no = (error: string, status = 400) => Response.json({ error }, { status });
@@ -38,8 +39,10 @@ export async function POST(req: Request) {
       if (data.toString('latin1', 4, 8) !== 'ftyp') return no('Please use an MP4 video.');
       const width = Math.trunc(Number(fd.get('width'))), height = Math.trunc(Number(fd.get('height')));
       if (!(width > 0 && height > 0 && width < 10_000 && height < 10_000)) return no('This video could not be read.');
+      const ready = await prepare(data).catch(e => { console.error('The video could not be prepared:', e instanceof Error ? e.message : e); return null; });
+      if (!ready) return no('This video could not be read. Please save it as an MP4 (H.264) and try again.');
       const still = poster instanceof File && poster.size && poster.size < MAX.photo ? await toWebp(Buffer.from(await poster.arrayBuffer()), 1280).catch(() => null) : null;
-      await store.setVideo(s.id, { src: await save(data, 'mp4'), poster: still && await save(still.data, 'webp'), width, height, alt, caption });
+      await store.setVideo(s.id, { src: await save(ready, 'mp4'), poster: still && await save(still.data, 'webp'), width, height, alt, caption });
     }
   } catch (e) {
     await Promise.all(saved.map(store.removeFile));

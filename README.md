@@ -20,7 +20,7 @@ Checks: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`.
 - `src/app/admin`: dashboard
   - **Vehicles**: add vehicles by number plate and move them through the steps. Customers see the step on "Track your vehicle"
   - **Bookings**: edit, approve or reject. Approving puts the vehicle on the board
-  - **Services**: description, up to 6 photos (the first is the cover) and one video for each service. The logo stands in until there is a photo
+  - **Services**: description, up to 6 photos (the first is the cover) and one video for each service. Uploaded videos are made smaller (up to 1280 pixels) and their sound is removed. The logo stands in until there is a photo
 - `src/content`: fixed text in English and Nepali, services, and the van drawings
 - `src/lib/store.ts`: the only file that touches storage. The tables are at the top, and are made when the site starts
 - `src/lib/db.ts`: the Postgres connection. In development, with no `DATABASE_URL`, a small Postgres runs inside Node
