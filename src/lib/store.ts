@@ -3,7 +3,6 @@ import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { SERVICES, type ServiceId } from '../content/services.ts';
-import { CLIP, PHOTO, SEED_MEDIA } from '../content/media.ts';
 import type { Pair, Ride } from '../content/types.ts';
 import type { BookingInput } from './booking.ts';
 import { CAPACITY } from './dates.ts';
@@ -15,7 +14,7 @@ export const LAST_STAGE = 4;
 
 export interface Photo { id: number; src: string; width: number; height: number; alt: string; caption: Pair; y: number; cover: boolean }
 export interface Video { src: string; poster: string | null; width: number; height: number; alt: string; caption: Pair; added: string }
-export interface ServiceContent { id: ServiceId; lead: Pair; cover: Photo; gallery: Photo[]; video: Video | null; updated: string }
+export interface ServiceContent { id: ServiceId; lead: Pair; cover: Photo | null; gallery: Photo[]; video: Video | null; updated: string }
 export interface Vehicle { id: number; plate: string; type: Ride; parts: string[]; stage: number; name: string; phone: string; note: string; day: string; updated: string }
 export type BookingStatus = 'new' | 'approved' | 'rejected';
 export interface Booking extends BookingInput { id: number; status: BookingStatus; whatsapp: string; created: string }
@@ -71,19 +70,14 @@ const one = async (sql: string, ...args: Arg[]): Promise<Row | undefined> => (aw
 
 export async function ping() { await all('SELECT 1'); }
 
-// Fill in each service once, from the photos and clips that ship with the site.
+// Gives each service its starting description. Photos and videos are added in the dashboard.
 async function seed(q: Query) {
-  const added = '2026-12-26T00:00:00.000Z';
-  const photo = (...args: Arg[]) => q('INSERT INTO photos (service, src, width, height, alt, caption_en, caption_ne, y, cover) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)', ...args);
-  for (const s of SERVICES) {
-    const { photos, video } = SEED_MEDIA[s.id], c = video ? CLIP[video] : null;
-    const made = await q(`INSERT INTO services (id, lead_en, lead_ne, video_src, video_poster, video_width, video_height, video_alt, video_en, video_ne, video_added, updated)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT DO NOTHING RETURNING id`, s.id, ...s.lead,
-      ...(c ? [`/clips/${video}.mp4`, `/clips/${video}.webp`, c.width, c.height, c.alt, ...c.caption, added] : [null, null, null, null, null, null, null, null]), added);
-    if (!made.length) continue;
-    await photo(s.id, `/photos/cover-${s.id}.webp`, 720, 540, `${s.name[0]} work at Best Auto Craft, Pokhara`, '', '', 50, true);
-    for (const k of photos) await photo(s.id, `/photos/${k}.webp`, 720, 1280, PHOTO[k].alt, ...PHOTO[k].caption, PHOTO[k].y, false);
-  }
+  for (const s of SERVICES)
+    await q('INSERT INTO services (id, lead_en, lead_ne, updated) VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING', s.id, ...s.lead, now());
+  // The first version listed sample pictures that came with the code. Those files are gone, so their entries go too.
+  await q("DELETE FROM photos WHERE src LIKE '/photos/%'");
+  await q(`UPDATE services SET video_src=NULL, video_poster=NULL, video_width=NULL, video_height=NULL, video_alt=NULL, video_en=NULL, video_ne=NULL, video_added=NULL
+    WHERE video_src LIKE '/clips/%'`);
 }
 
 /* ---- services ---- */
@@ -93,7 +87,7 @@ const toPhoto = (r: Row): Photo => ({ id: r.id, src: r.src, width: r.width, heig
 export async function getServices(): Promise<Record<ServiceId, ServiceContent>> {
   const photos = Map.groupBy(await all('SELECT * FROM photos ORDER BY cover DESC, id'), r => r.service as string);
   return Object.fromEntries((await all('SELECT * FROM services')).map(r => {
-    const [cover, ...gallery] = photos.get(r.id)!.map(toPhoto);
+    const mine = (photos.get(r.id) ?? []).map(toPhoto), cover = mine.find(p => p.cover) ?? null, gallery = mine.filter(p => !p.cover);
     const video: Video | null = r.video_src ? { src: r.video_src, poster: r.video_poster, width: r.video_width, height: r.video_height, alt: r.video_alt, caption: [r.video_en, r.video_ne], added: r.video_added } : null;
     return [r.id, { id: r.id, lead: [r.lead_en, r.lead_ne], cover, gallery, video, updated: r.updated }];
   })) as unknown as Record<ServiceId, ServiceContent>;
@@ -106,11 +100,13 @@ export async function setLead(id: ServiceId, lead: Pair) {
   await all('UPDATE services SET lead_en = $1, lead_ne = $2, updated = $3 WHERE id = $4', ...lead, now(), id);
 }
 
-export async function addPhoto(id: ServiceId, p: { src: string; width: number; height: number; alt: string; caption: Pair }) {
+export async function addPhoto(id: ServiceId, p: { src: string; width: number; height: number; alt: string; caption: Pair; y?: number }) {
   await change(async q => {
     const [{ n }] = await q('SELECT count(*)::int AS n FROM photos WHERE service = $1', id);
     if (n >= MAX_PHOTOS) throw new StoreError(`This service already has ${MAX_PHOTOS} photos. Delete one first.`);
-    await q('INSERT INTO photos (service, src, width, height, alt, caption_en, caption_ne) VALUES ($1,$2,$3,$4,$5,$6,$7)', id, p.src, p.width, p.height, p.alt, ...p.caption);
+    const [{ covers }] = await q('SELECT count(*)::int AS covers FROM photos WHERE service = $1 AND cover', id);
+    // The first photo becomes the cover.
+    await q('INSERT INTO photos (service, src, width, height, alt, caption_en, caption_ne, cover, y) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)', id, p.src, p.width, p.height, p.alt, ...p.caption, !covers, p.y ?? 50);
     await touch(q, id);
   });
 }
@@ -137,7 +133,8 @@ export async function deletePhoto(photoId: number) {
   await removeFile(await change(async q => {
     const [p] = await q('SELECT * FROM photos WHERE id = $1', photoId);
     if (!p) return null;
-    if (p.cover) throw new StoreError('This is the cover. Choose another cover first, then delete this photo.');
+    const [{ n }] = await q('SELECT count(*)::int AS n FROM photos WHERE service = $1', p.service);
+    if (p.cover && n > 1) throw new StoreError('This is the cover. Choose another cover first, then delete this photo.');
     await q('DELETE FROM photos WHERE id = $1', photoId);
     await touch(q, p.service);
     return p.src;

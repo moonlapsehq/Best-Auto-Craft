@@ -17,7 +17,7 @@ export default async function EditService({ params }: { params: Promise<{ id: st
   await requireAdmin();
   const s = serviceById((await params).id);
   if (!s) notFound();
-  const { lead, cover, gallery, video } = (await getServices())[s.id], photos = [cover, ...gallery];
+  const { lead, cover, gallery, video } = (await getServices())[s.id], photos = cover ? [cover, ...gallery] : gallery;
   const hidden = <input type="hidden" name="service" value={s.id} />;
   return <>
     <p><Link href="/admin/services">All services</Link></p><h1>{s.name[0]}</h1><p><a href={`/services/${s.id}`} target="_blank">See it on the website</a></p>
@@ -27,7 +27,7 @@ export default async function EditService({ params }: { params: Promise<{ id: st
     <section className="panel"><h2>Photos ({photos.length} of {MAX_PHOTOS})</h2>
       <div className="photos">{photos.map(p => <div key={p.id}><Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="320px" />
         <ActionForm action={photoAction}>{hidden}<input type="hidden" name="id" value={p.id} />{p.cover && <p><span className="badge">Cover</span></p>}<About {...p} />
-          <div className="actions"><button className="btn" name="do" value="save">Save</button>{!p.cover && <><button className="btn ghost" name="do" value="cover">Make cover</button><button className="textbtn" name="do" value="delete" data-ask="Press again to delete">Delete</button></>}</div></ActionForm></div>)}</div>
+          <div className="actions"><button className="btn" name="do" value="save">Save</button>{!p.cover && <button className="btn ghost" name="do" value="cover">Make cover</button>}{(!p.cover || photos.length === 1) && <button className="textbtn" name="do" value="delete" data-ask="Press again to delete">Delete</button>}</div></ActionForm></div>)}</div>
       {photos.length < MAX_PHOTOS ? <><h2 style={{ marginTop: 28 }}>Add a photo</h2><Upload service={s.id} kind="photo" label="Upload photo" /></> : <p style={{ marginTop: 18 }}>This service has all {MAX_PHOTOS} photos. Delete one to add another.</p>}</section>
     <section className="panel"><h2>Video ({video ? 1 : 0} of 1)</h2>
       {video && <div className="clipedit" key={video.src}><video src={video.src} poster={video.poster ?? undefined} controls muted playsInline preload="none" />

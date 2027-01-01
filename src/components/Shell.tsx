@@ -45,7 +45,7 @@ export function Shell({ lang, path, bar = true, children }: { lang: Lang; path: 
             <li><a href={to('/book')}>{t(lang, 'book')}</a></li><li><a href={to('/track')}>{t(lang, 'navTrack')}</a></li><li><a href={to('/workshop')}>{t(lang, 'navWorkshop')}</a></li>
           </ul></nav>
         </div>
-        <div className="legal"><p>© {num(new Date().getFullYear(), lang)} Best Auto Craft</p><p>{t(lang, 'about')}</p><a href="/admin" rel="nofollow">{t(lang, 'staff')}</a></div>
+        <div className="legal"><p>© {num(new Date().getFullYear(), lang)} Best Auto Craft</p><p>{t(lang, 'about')}</p><p className="made">{t(lang, 'madeBy')} <a href="https://www.moonlapse.tech/" target="_blank" rel="noopener">Moonlapse</a></p><a href="/admin" rel="nofollow">{t(lang, 'staff')}</a></div>
       </footer>
       {bar && <div className="mobilebar"><a href={TEL}><Icon name="phone" /><span>{t(lang, 'callShort')}</span></a><a href={to('/book')}><Icon name="cal" /><span>{t(lang, 'book')}</span></a></div>}
       <script type="speculationrules" dangerouslySetInnerHTML={{ __html: PREFETCH }} />

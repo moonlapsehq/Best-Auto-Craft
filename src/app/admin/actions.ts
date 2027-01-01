@@ -3,9 +3,9 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { serviceById } from '@/content/services.ts';
 import type { Pair } from '@/content/types.ts';
-import { passwordOk, requireAdmin, signIn, signOut } from '@/lib/auth.ts';
+import { credentialsOk, requireAdmin, signIn, signOut } from '@/lib/auth.ts';
 import { cleanPhone, readBooking, type BookingField } from '@/lib/booking.ts';
-import { allow } from '@/lib/limit.ts';
+import { allow, forgive } from '@/lib/limit.ts';
 import { validPlate } from '@/lib/plate.ts';
 import * as store from '@/lib/store.ts';
 
@@ -30,7 +30,8 @@ const service = (fd: FormData) => { const s = serviceById(str(fd, 'service')); i
 
 export async function login(_: State, fd: FormData): Promise<State> {
   if (!await allow('login', 8, 900)) return { error: 'Too many tries. Please wait 15 minutes.' };
-  if (!passwordOk(str(fd, 'password'))) return { error: 'Wrong password.' };
+  if (!credentialsOk(str(fd, 'email'), str(fd, 'password'))) return { error: 'Wrong email or password.' };
+  await forgive('login');
   await signIn();
   redirect('/admin');
 }
