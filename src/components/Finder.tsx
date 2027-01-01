@@ -11,7 +11,7 @@ import { calm, setRide, useRide } from './ride.ts';
 import { Vehicle } from './Vehicle.tsx';
 
 /** "Where is the problem?": picking a part lights it up, and parts behind the bodywork switch the van to x-ray. */
-export function Finder({ lang, content }: { lang: Lang; content: Record<string, { lead: string; cover: Photo | null }> }) {
+export function Finder({ lang, content }: { lang: Lang; content: Record<string, { lead: string; time: string; cover: Photo | null }> }) {
   const kind = useRide(), [now, setNow] = useState<ServiceId>('gearbox'), [hover, setHover] = useState<ServiceId | null>(null);
   const [scan, setScan] = useState(false), [warm, setWarm] = useState(false), [leaving, setLeaving] = useState(false);
   const viewer = useRef<HTMLDivElement>(null), name = (id: ServiceId) => pick(lang, serviceById(id)!.name);
@@ -52,7 +52,7 @@ export function Finder({ lang, content }: { lang: Lang; content: Record<string, 
       <div className="readout" aria-live="polite">
         {SERVICES.map(s => <div key={s.id} className={s.id === now ? undefined : 'off'}>
           <Cover photo={content[s.id].cover} />
-          <div><h3>{pick(lang, s.name)}</h3><p>{content[s.id].lead}</p><p className="takes">{t(lang, 'takes')} <b>{pick(lang, s.time)}</b></p>
+          <div><h3>{pick(lang, s.name)}</h3><p>{content[s.id].lead}</p><p className="takes">{t(lang, 'takes')} <b>{content[s.id].time}</b></p>
             <div className="actions"><a className="btn" href={href(lang, `/services/${s.id}`)} onClick={leave}>{t(lang, 'seeJob')}</a><a className="btn ghost" href={bookHref(lang, s)}>{t(lang, 'book')}</a></div></div>
         </div>)}
       </div>

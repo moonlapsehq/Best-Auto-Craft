@@ -21,7 +21,7 @@ export async function GET() {
 
 ## Services
 
-${SERVICES.map(s => `- [${s.name[0]}](${abs(`/services/${s.id}`)}): ${content[s.id].lead[0]} Usually takes: ${s.time[0]}.`).join('\n')}
+${SERVICES.map(s => `- [${s.name[0]}](${abs(`/services/${s.id}`)}): ${content[s.id].lead[0]} Usually takes: ${content[s.id].time[0]}.`).join('\n')}
 
 ## For customers
 

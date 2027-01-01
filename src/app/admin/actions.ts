@@ -75,7 +75,7 @@ export async function deleteBooking(_: State, fd: FormData) { return admin(async
 
 /* ---- services ---- */
 
-export async function saveLead(_: State, fd: FormData) { return admin(async () => { await store.setLead(service(fd).id, pair(fd, 'lead', 600)); return 'Description saved.'; }); }
+export async function saveDetails(_: State, fd: FormData) { return admin(async () => { await store.setDetails(service(fd).id, pair(fd, 'lead', 600), pair(fd, 'time', 60)); return 'Saved.'; }); }
 
 export async function photoAction(_: State, fd: FormData) {
   return admin(async () => {

@@ -12,7 +12,7 @@ const toWebp = (data: Buffer, size: number) =>
   // Turns the photo upright, shrinks it, and drops hidden data such as where it was taken.
   sharp(data, { limitInputPixels: 60_000_000 }).rotate().resize({ width: size, height: size, fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toBuffer({ resolveWithObject: true });
 
-/** One photo or video for a service. The sign-in is checked before the file is read. */
+/** One photo or video for a service, or with `replace` a new picture for a photo it already has. The sign-in is checked before the file is read. */
 export async function POST(req: Request) {
   if (!await isAdmin()) return no('Please sign in again.', 401);
   const length = Number(req.headers.get('content-length'));
@@ -32,6 +32,11 @@ export async function POST(req: Request) {
     if (kind === 'photo') {
       const img = await toWebp(data, 1600).catch(() => null);
       if (!img) return no('This picture could not be read. Please use a JPG, PNG or WebP file.');
+      const replace = Number(fd.get('replace'));
+      if (Number.isInteger(replace) && replace > 0) {
+        await store.replacePhoto(s.id, replace, { src: await save(img.data, 'webp'), width: img.info.width, height: img.info.height });
+        return Response.json({ ok: true });
+      }
       // y: the height, in percent, that stays in view when the photo is cropped.
       const y = Math.min(100, Math.max(0, Math.round(Number(fd.get('y') ?? 50)) || 0));
       await store.addPhoto(s.id, { src: await save(img.data, 'webp'), width: img.info.width, height: img.info.height, alt, caption, y });

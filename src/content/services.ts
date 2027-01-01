@@ -1,6 +1,6 @@
 // The 14 services. Text pairs are [English, Nepali].
 // Signs, work and times are SAMPLE content to be confirmed with the workshop.
-// `lead` is only the starting description: the live one is edited in the admin dashboard.
+// `lead` and `time` are only the starting values: the live ones are edited in the admin dashboard.
 import type { Pair, Ride } from './types.ts';
 
 export const SERVICE_IDS = ["clutch","gearbox","brakes","suspension","tyres","engine","service","ac","electrical","ev","body","paint","glass","wash"] as const;

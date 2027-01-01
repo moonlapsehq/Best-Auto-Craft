@@ -45,6 +45,15 @@ test('services start without photos or videos', async () => {
   for (const s of all) assert.ok(s.lead[0] && s.lead[1] && !s.cover && !s.gallery.length && !s.video, s.id);
 });
 
+test('the usual time is edited in both languages', async () => {
+  const wash = async () => (await store.getServices()).wash;
+  const { lead, time } = await wash();
+  assert.deepEqual(time, ['About 1 hour', 'करिब १ घण्टा']); // the starting value
+  await store.setDetails('wash', lead, ['30 minutes', '३० मिनेट']);
+  assert.deepEqual((await wash()).time, ['30 minutes', '३० मिनेट']);
+  await assert.rejects(() => store.setDetails('wash', lead, ['30 minutes', '']), /usual time in both languages/);
+});
+
 test('photo limit and cover rules', async () => {
   const add = (n: number) => store.addPhoto('brakes', { src: `/media/${n}.webp`, width: 10, height: 10, alt: 'x', caption: ['', ''] });
   const brakes = async () => (await store.getServices()).brakes;
@@ -56,7 +65,11 @@ test('photo limit and cover rules', async () => {
   assert.equal(before.gallery.length, 5);
   await assert.rejects(() => store.deletePhoto(before.cover!.id), /This is the cover/);
   await store.setCover(before.gallery[0].id);
+  const second = before.gallery[0];
+  await store.replacePhoto('brakes', second.id, { src: '/media/new.webp', width: 20, height: 30 });
   const after = await brakes();
+  assert.deepEqual(after.cover, { ...second, src: '/media/new.webp', width: 20, height: 30, cover: true }); // only the picture changed
+  await assert.rejects(() => store.replacePhoto('clutch', second.id, { src: '/media/x.webp', width: 1, height: 1 }), /no longer exists/);
   assert.equal(after.cover!.id, before.gallery[0].id);
   for (const p of after.gallery) await store.deletePhoto(p.id);
   await store.deletePhoto(after.cover!.id); // the last one may go, cover or not

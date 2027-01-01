@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function ServicePage({ params }: Props) {
   const { lang, id } = await params, s = serviceById(id);
   if (!s) notFound();
-  const all = await getServices(), { lead, cover, gallery, video } = all[s.id], path = `/services/${id}`;
+  const all = await getServices(), { lead, time, cover, gallery, video } = all[s.id], path = `/services/${id}`;
   const pictures = [cover, ...gallery].flatMap(p => p ? [abs(p.src)] : []);
   // Without a video, the first photo takes its place.
   const [first, shots] = video ? [null, gallery] : [gallery[0] ?? cover, gallery.slice(1)];
@@ -39,7 +39,7 @@ export default async function ServicePage({ params }: Props) {
             <a className="up" href={href(lang, '/services')}>{t(lang, 'allServices')}</a>
             <h1>{pick(lang, s.name)}</h1>
             <p>{pick(lang, lead)}</p>
-            <p className="takes">{t(lang, 'takes')} <b>{pick(lang, s.time)}</b></p>
+            <p className="takes">{t(lang, 'takes')} <b>{pick(lang, time)}</b></p>
             <div className="actions"><a className="btn" href={bookHref(lang, s)}>{t(lang, 'book')}</a><a className="btn ghost" href={TEL}>{t(lang, 'callNow')}</a></div>
           </div>
           <Scan part={s.id} lang={lang} />
@@ -55,8 +55,8 @@ export default async function ServicePage({ params }: Props) {
         {shots.length > 0 && <section className="shots"><div className="wrap"><h2>{t(lang, 'jobsH')}</h2><div className={`shotrow n${shots.length}`}>
           {shots.map(p => <figure key={p.id}><Pic photo={p} sizes="(max-width: 700px) 50vw, 33vw" /><figcaption>{pick(lang, p.caption)}</figcaption></figure>)}</div></div></section>}
       </article>
-      <Faq lang={lang} list={serviceFaq(lang, s)} />
-      <section className="wrap also"><h2>{t(lang, 'alsoSee')}</h2><div className="cards">{s.also.map(x => <Card key={x} lang={lang} s={serviceById(x)!} cover={all[x].cover} />)}</div></section>
+      <Faq lang={lang} list={serviceFaq(lang, s, time)} />
+      <section className="wrap also"><h2>{t(lang, 'alsoSee')}</h2><div className="cards">{s.also.map(x => <Card key={x} lang={lang} s={serviceById(x)!} content={all[x]} />)}</div></section>
       <Unsure lang={lang} />
     </Shell>
   );
