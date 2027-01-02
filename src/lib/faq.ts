@@ -28,11 +28,14 @@ const WORK: Record<Service['id'], string> = {
   ac: 'AC repair', electrical: 'electrical repair', ev: 'EV repair', body: 'body repair', paint: 'vehicle painting', glass: 'glass replacement', wash: 'a vehicle wash'
 };
 
-/** Page titles, worded the way people search. */
-export const SERVICE_TITLE: Record<Service['id'], string> = {
+/** Services worded the way people search. */
+const SERVICE_TITLE: Record<Service['id'], string> = {
   clutch: 'Clutch repair', gearbox: 'Gearbox repair', brakes: 'Brake repair', suspension: 'Suspension and steering repair', tyres: 'Tyre and wheel repair', engine: 'Engine repair', service: 'Vehicle servicing and check-up',
   ac: 'Car and van AC repair', electrical: 'Auto electrical repair', ev: 'Electric vehicle (EV) repair', body: 'Body and dent repair', paint: 'Car and van painting', glass: 'Windscreen and glass replacement', wash: 'Car and van wash'
 };
+
+/** The heading and the page title of a service. */
+export const serviceHeading = (s: Service): Pair => [`${SERVICE_TITLE[s.id]} in Pokhara`, `पोखरामा ${s.name[1]} सेवा`];
 
 export function serviceFaq(lang: Lang, s: Service, usual: Pair): Question[] {
   const work = WORK[s.id], naam = s.name[1], [time, samaya] = usual;

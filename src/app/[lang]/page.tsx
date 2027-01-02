@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import { Clip } from '@/components/Clip.tsx';
 import { Finder } from '@/components/Finder.tsx';
 import { Icon } from '@/components/icons.tsx';
@@ -13,6 +13,12 @@ import { DIRECTIONS, REELS, TEL, href } from '@/lib/site.ts';
 import { getServices } from '@/lib/store.ts';
 
 export const dynamic = 'force-dynamic'; // photos, videos and descriptions come from the dashboard
+
+// Phones get a smaller cut of the same picture: the part they would show anyway.
+const RAMP = { alt: 'A Toyota HiAce up on the blue steel ramp at Best Auto Craft', sizes: '(max-width: 700px) 100vw, 54vw' };
+const { props: { srcSet: rampPhone } } = getImageProps({ ...RAMP, src: '/photos/ramp-phone.webp', width: 720, height: 920, quality: 60 });
+const { props: ramp } = getImageProps({ ...RAMP, src: '/photos/ramp.webp', width: 720, height: 1280, loading: 'eager', fetchPriority: 'high' });
+
 type Props = { params: Promise<{ lang: Lang }> };
 
 export async function generateMetadata({ params }: Props) {
@@ -27,7 +33,7 @@ export default async function Home({ params }: Props) {
     <Shell lang={lang} path="/">
       <JsonLd data={businessLd(lang)} />
       <section className="hero">
-        <Image src="/photos/ramp.webp" alt="A Toyota HiAce up on the blue steel ramp at Best Auto Craft" width={720} height={1280} sizes="(max-width: 700px) 100vw, 54vw" loading="eager" fetchPriority="high" />
+        <picture><source media="(max-width: 700px)" srcSet={rampPhone} sizes={RAMP.sizes} /><img {...ramp} alt={RAMP.alt} /></picture>
         <div className="wrap"><div className="herotext"><h1>{t(lang, 'h1')}</h1><p>{t(lang, 'lead')}</p>
           <div className="actions"><a className="btn" href={href(lang, '/book')}>{t(lang, 'book')}</a><a className="btn ghost" href={TEL}>{t(lang, 'callNow')}</a></div>
           <ul className="where"><li><Icon name="pin" /><span>{t(lang, 'place')}</span></li><li><Icon name="clock" /><span>{t(lang, 'open')}</span></li></ul>
