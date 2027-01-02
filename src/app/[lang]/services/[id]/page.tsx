@@ -6,7 +6,7 @@ import { Shell } from '@/components/Shell.tsx';
 import { serviceById } from '@/content/services.ts';
 import { TEXT, pick, t } from '@/content/text.ts';
 import type { Lang } from '@/content/types.ts';
-import { SERVICE_TITLE, serviceFaq } from '@/lib/faq.ts';
+import { serviceFaq, serviceHeading } from '@/lib/faq.ts';
 import { abs, crumbsLd, meta, provider } from '@/lib/seo.ts';
 import { TEL, href } from '@/lib/site.ts';
 import { getServices } from '@/lib/store.ts';
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
   const { lang, id } = await params, s = serviceById(id);
   if (!s) return {};
   const c = (await getServices())[s.id];
-  return meta({ lang, path: `/services/${id}`, title: [`${SERVICE_TITLE[s.id]} in Pokhara`, `पोखरामा ${s.name[1]} सेवा`], desc: c.lead, image: c.cover?.src });
+  return meta({ lang, path: `/services/${id}`, title: serviceHeading(s), desc: c.lead, image: c.cover?.src });
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -37,7 +37,7 @@ export default async function ServicePage({ params }: Props) {
         <header className="top job"><div className="wrap">
           <div className="jobtext">
             <a className="up" href={href(lang, '/services')}>{t(lang, 'allServices')}</a>
-            <h1>{pick(lang, s.name)}</h1>
+            <h1>{pick(lang, serviceHeading(s))}</h1>
             <p>{pick(lang, lead)}</p>
             <p className="takes">{t(lang, 'takes')} <b>{pick(lang, time)}</b></p>
             <div className="actions"><a className="btn" href={bookHref(lang, s)}>{t(lang, 'book')}</a><a className="btn ghost" href={TEL}>{t(lang, 'callNow')}</a></div>

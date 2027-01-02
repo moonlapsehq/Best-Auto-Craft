@@ -1,6 +1,6 @@
 /* The dashboard uses the site's own look (site.css) plus these. */
 .panel{background:#fff;color:var(--ink);border-radius:8px;padding:22px 24px;margin-top:20px}.panel :focus-visible{outline-color:var(--brown)}
-.boardpage main h1{font-size:40px}.boardpage main h2{font-size:24px!important;font-stretch:100%!important;letter-spacing:0}
+.boardpage main h1{font-size:40px}.boardpage main h2{font-size:24px!important;letter-spacing:0}
 .boardpage main>p:not(.panel){margin-top:8px;color:var(--pale)}
 .head nav b{display:inline-block;min-width:24px;margin-left:6px;padding:2px 7px 0;border-radius:12px;background:var(--red);text-align:center;font-size:15px;line-height:22px}
 .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.fields label,.grow{display:block;font-weight:600;font-size:16px}.fields .full{grid-column:1/-1}
