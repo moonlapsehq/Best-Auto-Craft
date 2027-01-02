@@ -314,7 +314,7 @@ export const SERVICES: Service[] = [
     on: ["hiace","car","ev"],
     name: ["Car wash","कार वास"],
     time: ["About 1 hour","करिब १ घण्टा"],
-    lead: ["We wash your vehicle by hand, from the roof to the wheels, at any time of day or night.","छतदेखि पाङ्ग्रासम्म हातैले, दिन होस् वा रात। अन्तिम यात्रापछि ल्याउनुहोस्, पहिलो यात्रामा सफा गाडी लैजानुहोस्।"],
+    lead: ["We wash your vehicle by hand, from the roof to the wheels. We are open from 7 AM to 11 PM every day.","छतदेखि पाङ्ग्रासम्म हातैले, हरेक दिन बिहान ७ देखि राति ११ बजेसम्म। अन्तिम यात्रापछि ल्याउनुहोस्, पहिलो यात्रामा सफा गाडी लैजानुहोस्।"],
     signs: [
       ["Before you pick up passengers","यात्रु लिनुअघि"],
       ["After driving on muddy or dusty roads","हिलो वा धुलो बाटोपछि"],

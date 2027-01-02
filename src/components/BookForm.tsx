@@ -82,6 +82,7 @@ export function BookForm({ lang, days, full: firstFull, start, parts: firstParts
           </div>
           <button className="btn" disabled={busy}>{t(lang, 'submit')}</button>
           <p className="err" role="alert">{problem && t(lang, problem)}</p>
+          <p className="hint">{t(lang, 'formNote')} <a href={href(lang, '/privacy')}>{t(lang, 'privacy')}</a></p>
         </form>
         {done && <div id="done" ref={doneBox} tabIndex={-1}><h2>{t(lang, 'booked')}</h2><p className="jobid"><span className="tag">{done.plate}</span></p><p>{dayText(done.day, lang)}, {timeText(done.slot, lang)}</p><p>{t(lang, 'keep')}</p>
           <div className="actions">{done.whatsapp && <a className="btn" href={done.whatsapp} target="_blank" rel="noopener">{t(lang, 'sendWa')}</a>}<a className={`btn${done.whatsapp ? ' ghost' : ''}`} href={`${href(lang, '/track')}?plate=${encodeURIComponent(done.plate)}`}>{t(lang, 'trackThis')}</a><button className="btn ghost" type="button" onClick={again}>{t(lang, 'another')}</button></div></div>}

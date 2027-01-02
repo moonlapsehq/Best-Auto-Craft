@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 // English lives at the root and Nepali under /ne. Inside the app both are app/[lang].
-const PAGES = ['', '/services', '/services/:id', '/workshop', '/book', '/track', '/contact'];
+const PAGES = ['', '/services', '/services/:id', '/workshop', '/book', '/track', '/contact', '/privacy', '/terms'];
 
 const config: NextConfig = {
   experimental: { globalNotFound: true },
