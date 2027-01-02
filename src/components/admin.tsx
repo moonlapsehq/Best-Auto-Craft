@@ -1,5 +1,7 @@
 'use client';
-import { useRouter } from 'next/navigation';
+import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import type { State } from '@/app/admin/actions.ts';
 
@@ -22,6 +24,14 @@ export function ActionForm({ action, children, className, reset }: { action: Act
   };
   return <form ref={form} className={className} onSubmit={submit}><fieldset disabled={busy}>{children}</fieldset>
     {state.error && <p className="err" role="alert">{state.error}</p>}{state.ok && !busy && <p className="ok" role="status">{state.ok}</p>}</form>;
+}
+
+/** The dashboard's menu, with the page you are on marked. `fresh` is the number of new bookings. */
+export function Tabs({ fresh }: { fresh: number }) {
+  const path = usePathname(), at = (on: boolean) => on ? 'page' : undefined;
+  return <nav aria-label="Dashboard"><Link href="/admin" aria-current={at(path === '/admin')}>Vehicles</Link>
+    <Link href="/admin/bookings" aria-current={at(path === '/admin/bookings')}>Bookings{fresh > 0 && <b>{fresh}<span hidden> new</span></b>}</Link>
+    <Link href="/admin/services" aria-current={at(path.startsWith('/admin/services'))}>Services</Link><a href="/">Website</a></nav>;
 }
 
 /** Looks for new bookings while the dashboard is open. */
@@ -103,4 +113,14 @@ export function Upload({ service, kind, open: openLabel, label }: { service: str
     <label>Caption in English<input name="caption_en" maxLength={200} /></label><label>Caption in Nepali<input name="caption_ne" lang="ne" maxLength={200} /></label>
     <label>What it shows, for Google and screen readers<input name="alt" maxLength={200} /></label>
   </div>{kind === 'video' && <p style={{ marginTop: 14 }}>The video is made smaller and its sound is removed automatically. This can take a minute.</p>}<div className="actions"><button className="btn">{busy ? 'Uploading…' : label}</button><button className="btn ghost" type="button" onClick={() => { setError(''); setOpen(false); }}>Cancel</button></div></fieldset>{error && <p className="err" role="alert">{error}</p>}</form>;
+}
+
+const PLACES = ['First video', 'Second video', 'Third video', 'Fourth video'];
+
+/** Three lists for the home page's videos, each with a picture of the video chosen in it. */
+export function HomeVideos({ videos, chosen }: { videos: { id: string; name: string; poster: string | null }[]; chosen: string[] }) {
+  const [now, setNow] = useState(chosen);
+  return <div className="homevids">{PLACES.map((place, i) => { const poster = videos.find(v => v.id === now[i])?.poster; return <label key={place}>{place}
+    <select name="video" value={now[i]} onChange={e => setNow(now.map((id, n) => n === i ? e.target.value : id))}><option value="">No video</option>{videos.map(v => <option key={v.id} value={v.id}>{v.name}</option>)}</select>
+    {poster ? <Image src={poster} alt="" width={180} height={320} /> : <span className="noposter" />}</label>; })}</div>;
 }

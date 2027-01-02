@@ -11,6 +11,7 @@ import { plateKey, tidyPlate } from './plate.ts';
 
 export const MAX_PHOTOS = 6; // per service, the cover included
 export const LAST_STAGE = 4;
+const HOME_VIDEOS: (ServiceId | '')[] = ['gearbox', 'paint', 'glass', '']; // shown on the home page until staff choose
 
 export interface Photo { id: number; src: string; width: number; height: number; alt: string; caption: Pair; y: number; cover: boolean }
 export interface Video { src: string; poster: string | null; width: number; height: number; alt: string; caption: Pair; added: string }
@@ -47,7 +48,8 @@ const SCHEMA = [
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, plate_key TEXT NOT NULL, plate TEXT NOT NULL, type TEXT NOT NULL, parts TEXT NOT NULL, day TEXT NOT NULL, slot TEXT NOT NULL,
     name TEXT NOT NULL, phone TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new', whatsapp TEXT NOT NULL DEFAULT '', created TEXT NOT NULL
   )`,
-  'CREATE INDEX IF NOT EXISTS bookings_slot ON bookings(day, slot)'
+  'CREATE INDEX IF NOT EXISTS bookings_slot ON bookings(day, slot)',
+  'CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)'
 ];
 
 const shared = globalThis as unknown as { bacDb?: Promise<Db> };
@@ -174,6 +176,21 @@ export async function setVideo(id: ServiceId, v: Omit<Video, 'added'> | null) {
 
 export async function editVideo(id: ServiceId, alt: string, caption: Pair) {
   await all('UPDATE services SET video_alt = $1, video_en = $2, video_ne = $3, updated = $4 WHERE id = $5 AND video_src IS NOT NULL', alt, ...caption, now(), id);
+}
+
+/** The services whose videos are on the home page, in order. An empty place is ''. */
+export async function getHomeVideos(): Promise<(ServiceId | '')[]> {
+  const r = await one("SELECT value FROM settings WHERE key = 'home_videos'");
+  if (!r) return HOME_VIDEOS;
+  const saved = JSON.parse(r.value);
+  return HOME_VIDEOS.map((_, i) => saved[i] ?? ''); // an older choice had three places
+}
+
+export async function setHomeVideos(ids: string[]) {
+  const chosen = ids.filter(Boolean);
+  if (ids.length !== HOME_VIDEOS.length || !chosen.every(id => SERVICES.some(s => s.id === id))) throw new StoreError('Please choose the videos from the list.');
+  if (new Set(chosen).size < chosen.length) throw new StoreError('The same video is chosen twice. Please choose a different one.');
+  await all("INSERT INTO settings (key, value) VALUES ('home_videos', $1) ON CONFLICT (key) DO UPDATE SET value = excluded.value", JSON.stringify(ids));
 }
 
 export async function saveFile(data: Buffer, ext: 'webp' | 'mp4'): Promise<string> {
