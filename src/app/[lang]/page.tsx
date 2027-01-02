@@ -10,7 +10,7 @@ import type { Lang } from '@/content/types.ts';
 import { homeFaq } from '@/lib/faq.ts';
 import { businessLd, meta } from '@/lib/seo.ts';
 import { DIRECTIONS, TEL, TIKTOK, href } from '@/lib/site.ts';
-import { getServices } from '@/lib/store.ts';
+import { getHomeVideos, getServices } from '@/lib/store.ts';
 
 export const dynamic = 'force-dynamic'; // photos, videos and descriptions come from the dashboard
 
@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function Home({ params }: Props) {
-  const { lang } = await params, services = await getServices();
-  const reel = (['gearbox', 'paint', 'glass'] as const).map(id => services[id]).filter(s => s.video);
+  const { lang } = await params, [services, chosen] = await Promise.all([getServices(), getHomeVideos()]);
+  const reel = chosen.flatMap(id => id && services[id].video ? [services[id]] : []);
   return (
     <Shell lang={lang} path="/">
       <JsonLd data={businessLd(lang)} />
@@ -40,7 +40,7 @@ export default async function Home({ params }: Props) {
         </div></div>
       </section>
       <Finder lang={lang} content={Object.fromEntries(Object.values(services).map(s => [s.id, { lead: pick(lang, s.lead), time: pick(lang, s.time), cover: s.cover }]))} />
-      {reel.length > 0 && <section className="recent"><div className="wrap">
+      {reel.length > 0 && <section className="recent" id="inside"><div className="wrap">
         <div><h2>{t(lang, 'recentH')}</h2><p>{t(lang, 'recentP')}</p><a className="textlink" href={TIKTOK} target="_blank" rel="noopener">{t(lang, 'seeAll')}</a></div>
         <div className="reel">{reel.map(s => <figure key={s.id}><Clip video={s.video!} playLabel={t(lang, 'playClip')} /><figcaption><a href={href(lang, `/services/${s.id}`)}>{pick(lang, serviceById(s.id)!.name)}</a><span>{pick(lang, s.video!.caption)}</span></figcaption></figure>)}</div>
       </div></section>}

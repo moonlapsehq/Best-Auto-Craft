@@ -7,6 +7,7 @@ import { serviceById } from '@/content/services.ts';
 import { TEXT, pick, t } from '@/content/text.ts';
 import type { Lang } from '@/content/types.ts';
 import { serviceFaq, serviceHeading } from '@/lib/faq.ts';
+import { arrange } from '@/lib/photos.ts';
 import { abs, crumbsLd, meta, provider } from '@/lib/seo.ts';
 import { TEL, href } from '@/lib/site.ts';
 import { getServices } from '@/lib/store.ts';
@@ -26,8 +27,7 @@ export default async function ServicePage({ params }: Props) {
   if (!s) notFound();
   const all = await getServices(), { lead, time, cover, gallery, video } = all[s.id], path = `/services/${id}`;
   const pictures = [cover, ...gallery].flatMap(p => p ? [abs(p.src)] : []);
-  // Without a video, the first photo takes its place.
-  const [first, shots] = video ? [null, gallery] : [gallery[0] ?? cover, gallery.slice(1)];
+  const { lead: first, row: shots } = arrange(all[s.id]);
   return (
     <Shell lang={lang} path={path}>
       <JsonLd data={crumbsLd(lang, [['/', TEXT.home], ['/services', TEXT.navServices], [path, s.name]])} />

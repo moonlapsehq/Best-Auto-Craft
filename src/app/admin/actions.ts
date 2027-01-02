@@ -94,3 +94,4 @@ export async function videoAction(_: State, fd: FormData) {
     return 'Saved.';
   });
 }
+export async function saveHomeVideos(_: State, fd: FormData) { return admin(async () => { await store.setHomeVideos(fd.getAll('video').map(String)); return 'Saved. The home page shows these videos now.'; }); }

@@ -130,6 +130,8 @@ video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;ba
 .clip,video{border-radius:8px}
 .recent{background:var(--soft);padding-block:88px}.recent .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:56px}.recent p{margin-top:14px;color:var(--mute)}
 .reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+/* Four clips take the full width in one row, under the heading */
+@media(min-width:701px){.recent .wrap:has(.reel>:nth-child(4)){grid-template-columns:minmax(0,1fr);gap:28px}.reel:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}
 .reel figcaption a{display:block;font-size:21px;font-weight:700;color:var(--ink);text-underline-offset:4px}.reel figcaption a:hover{color:var(--red)}
 
 /* The crew stand on the edge of the next section, under their own name */
@@ -156,7 +158,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;ba
 .up{display:inline-block;margin-bottom:18px;color:var(--pale);text-underline-offset:4px}.up:hover{color:#fff}.job .jobtext>p{font-size:19px}.job .jobtext .takes{font-size:18px}.takes b{color:#fff}.jobtext .actions{margin-top:28px}
 .detail{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:72px;align-items:start;padding-block:88px}
 .detail figure video,.detail figure img{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:50% var(--y,50%);border-radius:8px}
-.detail figure video.short{aspect-ratio:4/5}.detail>div{display:grid;gap:52px}.detail ul{margin-top:16px}.detail li{padding:17px 0 13px;border-bottom:1px solid var(--line);font-size:20px}
+.detail figure :is(video.short,img){aspect-ratio:4/5}.detail>div{display:grid;gap:52px}.detail ul{margin-top:16px}.detail li{padding:17px 0 13px;border-bottom:1px solid var(--line);font-size:20px}
 .does{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.does li{font-weight:600}
 .warn{background:var(--red);color:#fff;border-radius:4px;padding:18px 22px 14px;font-size:20px;font-weight:600}
 .shots{background:var(--soft);padding-block:80px}.shotrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
