@@ -23,9 +23,9 @@ export default async function Bookings() {
         <div className="actions"><button className="btn" name="do" value="approve">Approve</button><button className="btn ghost" name="do" value="save">Save changes</button><button className="btn ghost" name="do" value="reject" data-ask="Press again to reject">Reject</button><a className="textbtn" href={`tel:+977${b.phone}`}>Call {b.phone}</a></div></ActionForm>
     </section>)}
     {!fresh.length && <p className="panel">No new bookings.</p>}
-    {past.length > 0 && <section className="panel"><h2>Handled</h2><div className="scroll"><table className="past"><thead><tr><th>Booking</th><th>Vehicle</th><th>Work</th><th>Time</th><th>Customer</th><th>Result</th><th /></tr></thead><tbody>
-      {past.map(b => <tr key={b.id}><td>#{b.id}</td><td>{b.plate}</td><td>{partsText(b.parts, 'en')}</td><td>{dayText(b.day, 'en')}, {timeText(b.slot, 'en')}</td><td>{b.name}<br />{b.phone}</td><td>{b.status === 'approved' ? <>Approved<br /><a href={confirmLink(b)} target="_blank" rel="noopener">Tell the customer on WhatsApp</a></> : 'Rejected'}</td>
+    {past.length > 0 && <section className="panel"><h2>Handled</h2><table className="past"><thead><tr><th>Booking</th><th>Vehicle</th><th>Work</th><th>Time</th><th>Customer</th><th>Result</th><th /></tr></thead><tbody>
+      {past.map(b => <tr key={b.id}><td data-label="Booking">#{b.id}</td><td data-label="Vehicle">{b.plate}</td><td data-label="Work">{partsText(b.parts, 'en')}</td><td data-label="Time">{dayText(b.day, 'en')}, {timeText(b.slot, 'en')}</td><td data-label="Customer">{b.name}<br />{b.phone}</td><td data-label="Result"><span>{b.status === 'approved' ? <>Approved<br /><a href={confirmLink(b)} target="_blank" rel="noopener">Tell the customer on WhatsApp</a></> : 'Rejected'}</span></td>
         <td><ActionForm action={deleteBooking}><input type="hidden" name="id" value={b.id} /><button className="textbtn" data-ask="Press again">Delete</button></ActionForm></td></tr>)}
-    </tbody></table></div></section>}
+    </tbody></table></section>}
   </>;
 }

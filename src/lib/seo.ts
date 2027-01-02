@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { Lang, Pair } from '../content/types.ts';
 import { pick } from '../content/text.ts';
-import { EMAIL, FACEBOOK, GEO, LISTING, LIVE, SITE_URL, href } from './site.ts';
+import { EMAIL, FACEBOOK, GEO, LISTING, LIVE, SITE_URL, TIKTOK, YOUTUBE, href } from './site.ts';
 
 export const abs = (path: string) => SITE_URL + (path === '/' ? '' : path);
 
@@ -29,12 +29,12 @@ export const businessLd = (lang: Lang) => ({
   '@graph': [
     {
       '@type': 'AutoRepair', '@id': BUSINESS, name: 'Best Auto Craft', url: abs('/'), logo: abs('/photos/logo.jpg'), image: [abs('/photos/yard.jpg'), abs('/photos/crew.webp')],
-      description: pick(lang, ['Toyota HiAce, car and electric vehicle repair workshop in Pokhara-9, Nepal. Open 24 hours.', 'पोखरा-९ मा रहेको टोयोटा हाइएस, कार र विद्युतीय गाडी मर्मत गर्ने वर्कशप। चौबीसै घण्टा खुला।']),
+      description: pick(lang, ['Toyota HiAce, car and electric vehicle repair workshop in Pokhara-9, Nepal. Open 7 AM to 11 PM daily.', 'पोखरा-९ मा रहेको टोयोटा हाइएस, कार र विद्युतीय गाडी मर्मत गर्ने वर्कशप। हरेक दिन बिहान ७ देखि राति ११ बजेसम्म खुला।']),
       telephone: ['+977-9856063877', '+977-9856063873', '+977-9856063874', '+977-9856063875'], email: EMAIL,
       address: { '@type': 'PostalAddress', streetAddress: 'Prithvi Chowk, next to the Transport Office, Pokhara-9', addressLocality: 'Pokhara', addressRegion: 'Kaski', postalCode: '33700', addressCountry: 'NP' },
       geo: { '@type': 'GeoCoordinates', latitude: GEO.lat, longitude: GEO.lng }, hasMap: LISTING,
-      openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
-      areaServed: { '@type': 'City', name: 'Pokhara' }, sameAs: [FACEBOOK, LISTING]
+      openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '07:00', closes: '23:00' },
+      areaServed: { '@type': 'City', name: 'Pokhara' }, sameAs: [FACEBOOK, TIKTOK, YOUTUBE, LISTING]
     },
     { '@type': 'WebSite', '@id': abs('/') + '/#website', url: abs('/'), name: 'Best Auto Craft', inLanguage: ['en', 'ne'], publisher: { '@id': BUSINESS } }
   ]

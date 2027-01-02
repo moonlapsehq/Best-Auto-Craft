@@ -9,7 +9,7 @@ import { TEXT, pick, t } from '@/content/text.ts';
 import type { Lang } from '@/content/types.ts';
 import { homeFaq } from '@/lib/faq.ts';
 import { businessLd, meta } from '@/lib/seo.ts';
-import { DIRECTIONS, REELS, TEL, href } from '@/lib/site.ts';
+import { DIRECTIONS, TEL, TIKTOK, href } from '@/lib/site.ts';
 import { getServices } from '@/lib/store.ts';
 
 export const dynamic = 'force-dynamic'; // photos, videos and descriptions come from the dashboard
@@ -23,7 +23,7 @@ type Props = { params: Promise<{ lang: Lang }> };
 
 export async function generateMetadata({ params }: Props) {
   return meta({ lang: (await params).lang, path: '/', title: TEXT.h1,
-    desc: ['Toyota HiAce, car and electric vehicle repair in Pokhara-9, Kaski. Open 24 hours. Call 985-6063877 or book a visit.', 'पोखरा-९, कास्कीमा टोयोटा हाइएस, कार र विद्युतीय गाडी मर्मत। दिनरात खुला। 985-6063877 मा फोन गर्नुहोस् वा समय बुक गर्नुहोस्।'] });
+    desc: ['Toyota HiAce, car and electric vehicle repair in Pokhara-9, Kaski. Open 7 AM to 11 PM daily. Call 985-6063877 or book a visit.', 'पोखरा-९, कास्कीमा टोयोटा हाइएस, कार र विद्युतीय गाडी मर्मत। हरेक दिन बिहान ७ देखि राति ११ बजेसम्म खुला। 985-6063877 मा फोन गर्नुहोस् वा समय बुक गर्नुहोस्।'] });
 }
 
 export default async function Home({ params }: Props) {
@@ -41,7 +41,7 @@ export default async function Home({ params }: Props) {
       </section>
       <Finder lang={lang} content={Object.fromEntries(Object.values(services).map(s => [s.id, { lead: pick(lang, s.lead), time: pick(lang, s.time), cover: s.cover }]))} />
       {reel.length > 0 && <section className="recent"><div className="wrap">
-        <div><h2>{t(lang, 'recentH')}</h2><p>{t(lang, 'recentP')}</p><a className="textlink" href={REELS} target="_blank" rel="noopener">{t(lang, 'seeAll')}</a></div>
+        <div><h2>{t(lang, 'recentH')}</h2><p>{t(lang, 'recentP')}</p><a className="textlink" href={TIKTOK} target="_blank" rel="noopener">{t(lang, 'seeAll')}</a></div>
         <div className="reel">{reel.map(s => <figure key={s.id}><Clip video={s.video!} playLabel={t(lang, 'playClip')} /><figcaption><a href={href(lang, `/services/${s.id}`)}>{pick(lang, serviceById(s.id)!.name)}</a><span>{pick(lang, s.video!.caption)}</span></figcaption></figure>)}</div>
       </div></section>}
       <Crew lang={lang} more />

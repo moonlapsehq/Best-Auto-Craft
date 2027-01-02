@@ -28,11 +28,7 @@ export function Finder({ lang, content }: { lang: Lang; content: Record<string, 
   }, []);
 
   const choose = (id: ServiceId) => { setNow(id); setScan(true); };
-  const press = (e: MouseEvent<HTMLButtonElement>, id: ServiceId) => {
-    choose(id);
-    const b = e.currentTarget, row = b.closest('.picker')!;
-    row.scrollTo({ left: b.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft - 20 });
-  };
+  const groups = Object.keys(GROUPS) as GroupId[], group = serviceById(now)!.group;
   // On the way to a service page, take the van along if it is on screen.
   const leave = (e: MouseEvent) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -56,8 +52,10 @@ export function Finder({ lang, content }: { lang: Lang; content: Record<string, 
             <div className="actions"><a className="btn" href={href(lang, `/services/${s.id}`)} onClick={leave}>{t(lang, 'seeJob')}</a><a className="btn ghost" href={bookHref(lang, s)}>{t(lang, 'book')}</a></div></div>
         </div>)}
       </div>
-      <div className="picker">{(Object.keys(GROUPS) as GroupId[]).map(g => <div key={g} role="group" aria-labelledby={`g-${g}`}><h3 id={`g-${g}`}>{pick(lang, GROUPS[g])}</h3><div>
-        {SERVICES.filter(s => s.group === g).map(s => <button key={s.id} type="button" aria-pressed={s.id === now} onClick={e => press(e, s.id)}>{pick(lang, s.name)}</button>)}
+      {/* Phones show one group of buttons at a time. */}
+      <div className="picktabs" role="group" aria-label={t(lang, 'navServices')}>{groups.map(g => <button key={g} type="button" aria-pressed={g === group} onClick={() => { if (g !== group) choose(SERVICES.find(s => s.group === g)!.id); }}>{pick(lang, GROUPS[g])}</button>)}</div>
+      <div className="picker">{groups.map(g => <div key={g} className={g === group ? undefined : 'rest'} role="group" aria-labelledby={`g-${g}`}><h3 id={`g-${g}`}>{pick(lang, GROUPS[g])}</h3><div>
+        {SERVICES.filter(s => s.group === g).map(s => <button key={s.id} type="button" aria-pressed={s.id === now} onClick={() => choose(s.id)}>{pick(lang, s.name)}</button>)}
       </div></div>)}</div>
       <Credit lang={lang} />
     </div></section>

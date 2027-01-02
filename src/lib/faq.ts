@@ -10,8 +10,8 @@ const say = (lang: Lang, list: Both[]): Question[] => list.map(x => ({ q: pick(l
 export const homeFaq = (lang: Lang) => say(lang, [
   { q: ['Where is Best Auto Craft?', 'बेस्ट अटो क्राफ्ट कहाँ छ?'],
     a: ['Best Auto Craft is at Prithvi Chowk in Pokhara-9, Kaski, Nepal, next to the Transport Office.', 'बेस्ट अटो क्राफ्ट कास्कीको पोखरा-९, पृथ्वीचोकमा यातायात कार्यालयसँगै छ।'] },
-  { q: ['Is there a vehicle workshop open at night in Pokhara?', 'पोखरामा राति खुला वर्कशप छ?'],
-    a: ['Yes. Best Auto Craft is open 24 hours a day, every day. If your vehicle breaks down at night, call 985-6063877.', 'छ। बेस्ट अटो क्राफ्ट हरेक दिन चौबीसै घण्टा खुला छ। राति गाडी बिग्रियो भने 985-6063877 मा फोन गर्नुहोस्।'] },
+  { q: ['Is there a vehicle workshop open in the evening in Pokhara?', 'पोखरामा बेलुका खुला वर्कशप छ?'],
+    a: ['Yes. Best Auto Craft is open from 7 AM to 11 PM every day. If your vehicle breaks down in the evening, call 985-6063877.', 'छ। बेस्ट अटो क्राफ्ट हरेक दिन बिहान ७ देखि राति ११ बजेसम्म खुला छ। बेलुका गाडी बिग्रियो भने 985-6063877 मा फोन गर्नुहोस्।'] },
   { q: ['Which vehicles do you repair?', 'कस्ता गाडी मर्मत गर्नुहुन्छ?'],
     a: ['We repair Toyota HiAce vans, cars and electric vehicles: engines, gearboxes, brakes, suspension, electrical systems, body and paint.', 'हामी टोयोटा हाइएस, कार र विद्युतीय गाडीको इन्जिन, गियरबक्स, ब्रेक, सस्पेन्सन, विद्युतीय प्रणाली, बडी र रङको काम गर्छौँ।'] },
   { q: ['How do I know when my vehicle is ready?', 'गाडी तयार भयो कि भएन कसरी थाहा पाउने?'],
@@ -48,6 +48,6 @@ export function serviceFaq(lang: Lang, s: Service, usual: Pair): Question[] {
     { q: [`Which vehicles is this for?`, `कुन गाडीका लागि हो?`],
       a: [`We do ${work} for ${join(s.on.map(r => RIDES[r][0]), 'and')}.`, `यो काम ${join(s.on.map(r => RIDES[r][1]), 'र')}का लागि हो।`] },
     { q: [`Where can I get ${work} in Pokhara, and when?`, `पोखरामा यो काम कहाँ र कहिले गराउन सकिन्छ?`],
-      a: ['At Best Auto Craft, Prithvi Chowk, Pokhara-9, next to the Transport Office. We are open 24 hours. Call 985-6063877 or book a time online.', 'पोखरा-९, पृथ्वीचोकमा यातायात कार्यालयसँगै रहेको बेस्ट अटो क्राफ्टमा, चौबीसै घण्टा। 985-6063877 मा फोन गर्नुहोस् वा अनलाइन समय बुक गर्नुहोस्।'] }
+      a: ['At Best Auto Craft, Prithvi Chowk, Pokhara-9, next to the Transport Office. We are open from 7 AM to 11 PM every day. Call 985-6063877 or book a time online.', 'पोखरा-९, पृथ्वीचोकमा यातायात कार्यालयसँगै रहेको बेस्ट अटो क्राफ्टमा, हरेक दिन बिहान ७ देखि राति ११ बजेसम्म। 985-6063877 मा फोन गर्नुहोस् वा अनलाइन समय बुक गर्नुहोस्।'] }
   ]);
 }

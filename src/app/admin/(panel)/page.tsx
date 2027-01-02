@@ -18,7 +18,8 @@ export default async function Vehicles() {
   return <>
     <div className="boardhead"><div><h1>Vehicles</h1><p>Move each vehicle to its next step. Customers see the change when they enter their number plate on the tracking page.</p></div><p className="count"><b>{all.filter(v => v.stage > 0).length}</b> in the workshop</p></div>
     <details className="panel"><summary>Add a vehicle</summary><ActionForm action={addVehicle} reset><div className="fields" style={{ marginTop: 16 }}><VehicleFields /><More /></div><div className="actions"><button className="btn">Add vehicle</button></div></ActionForm></details>
-    <div className="cols">{STAGES.map((s, i) => { const here = all.filter(v => v.stage === i); return <section key={i}><h2>{s[0]}</h2>
+    <nav className="jump" aria-label="Steps">{STAGES.map((s, i) => <a key={i} href={`#step-${i}`}>{s[0]} <b>{all.filter(v => v.stage === i).length}</b></a>)}</nav>
+    <div className="cols">{STAGES.map((s, i) => { const here = all.filter(v => v.stage === i); return <section key={i} id={`step-${i}`}><h2>{s[0]} <small>{here.length}</small></h2>
       {here.map(v => <article key={v.id}><span className="tag">{v.plate}</span><h3>{partsText(v.parts, 'en')}</h3>
         <p>{TEXT[v.type][0]}{v.name && <><br />{v.name}</>}{v.phone && <>, <a href={`tel:+977${v.phone}`}>{v.phone}</a></>}{i === 0 && v.day && <><br />Arriving {dayText(v.day.slice(0, 10), 'en')}, {timeText(v.day.slice(11), 'en')}</>}{v.note && <><br />Note: {v.note}</>}</p>
         <ActionForm action={moveVehicle}><input type="hidden" name="id" value={v.id} /><div className="move">

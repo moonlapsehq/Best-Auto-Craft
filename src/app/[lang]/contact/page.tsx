@@ -10,7 +10,7 @@ type Props = { params: Promise<{ lang: Lang }> };
 
 export async function generateMetadata({ params }: Props) {
   return meta({ lang: (await params).lang, path: '/contact', title: TEXT.findH,
-    desc: ['Best Auto Craft is next to the Transport Office, Prithvi Chowk, Pokhara-9. Call 985-6063877, day or night.', 'बेस्ट अटो क्राफ्ट पोखरा-९, पृथ्वीचोकमा यातायात कार्यालयसँगै छ। दिनरात जुनसुकै बेला 985-6063877 मा फोन गर्नुहोस्।'] });
+    desc: ['Best Auto Craft is next to the Transport Office, Prithvi Chowk, Pokhara-9. Open 7 AM to 11 PM daily. Call 985-6063877.', 'बेस्ट अटो क्राफ्ट पोखरा-९, पृथ्वीचोकमा यातायात कार्यालयसँगै छ। हरेक दिन बिहान ७ देखि राति ११ बजेसम्म खुला। 985-6063877 मा फोन गर्नुहोस्।'] });
 }
 
 export default async function Contact({ params }: Props) {

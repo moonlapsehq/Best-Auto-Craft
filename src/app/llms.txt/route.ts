@@ -11,7 +11,7 @@ export async function GET() {
   const content = await getServices();
   const text = `# Best Auto Craft
 
-> Toyota HiAce, car and electric vehicle repair workshop in Pokhara, Nepal. Open 24 hours, every day.
+> Toyota HiAce, car and electric vehicle repair workshop in Pokhara, Nepal. Open 7 AM to 11 PM, every day.
 
 - Address: Prithvi Chowk, next to the Transport Office, Pokhara-9, Kaski, Nepal (${GEO.lat}, ${GEO.lng})
 - Google Maps: ${LISTING}
@@ -29,6 +29,8 @@ ${SERVICES.map(s => `- [${s.name[0]}](${abs(`/services/${s.id}`)}): ${content[s.
 - [Track your vehicle](${abs('/track')}): enter the number plate to see how the repair is going.
 - [Contact and map](${abs('/contact')})
 - [The workshop](${abs('/workshop')})
+- [Privacy policy](${abs('/privacy')})
+- [Terms and conditions](${abs('/terms')})
 
 ## Common questions
 

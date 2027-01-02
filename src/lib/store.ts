@@ -72,11 +72,15 @@ const one = async (sql: string, ...args: Arg[]): Promise<Row | undefined> => (aw
 export async function ping() { await all('SELECT 1'); }
 
 // Gives each service its starting description and usual time. Photos and videos are added in the dashboard.
-async function seed(q: Query) {
+export async function seed(q: Query) {
   for (const s of SERVICES) {
     await q('INSERT INTO services (id, lead_en, lead_ne, updated) VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING', s.id, ...s.lead, now());
     await q('UPDATE services SET time_en = $1, time_ne = $2 WHERE id = $3 AND (time_en IS NULL OR time_ne IS NULL)', ...s.time, s.id);
   }
+  // The workshop used to be open day and night. The car wash text said so; where staff have not rewritten it, it follows the new hours.
+  const wash = SERVICES.find(s => s.id === 'wash')!.lead;
+  await q("UPDATE services SET lead_en = $1 WHERE id = 'wash' AND lead_en = $2", wash[0], 'We wash your vehicle by hand, from the roof to the wheels, at any time of day or night.');
+  await q("UPDATE services SET lead_ne = $1 WHERE id = 'wash' AND lead_ne = $2", wash[1], 'छतदेखि पाङ्ग्रासम्म हातैले, दिन होस् वा रात। अन्तिम यात्रापछि ल्याउनुहोस्, पहिलो यात्रामा सफा गाडी लैजानुहोस्।');
   // The first version listed sample pictures that came with the code. Those files are gone, so their entries go too.
   await q("DELETE FROM photos WHERE src LIKE '/photos/%'");
   await q(`UPDATE services SET video_src=NULL, video_poster=NULL, video_width=NULL, video_height=NULL, video_alt=NULL, video_en=NULL, video_ne=NULL, video_added=NULL
